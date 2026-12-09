@@ -376,11 +376,11 @@
   const shareBtn = $("#shareBtn");
   if (shareBtn) shareBtn.addEventListener("click", async () => {
     const data = { title: "Open Acre", text: "Turning Menifee's empty land into places to play.", url: location.href };
-    try {
-      if (navigator.share) { await navigator.share(data); return; }
-      await navigator.clipboard.writeText(location.href);
-      toast("Link copied to clipboard");
-    } catch { /* user cancelled */ }
+    if (navigator.share) {
+      try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(location.href); toast("Link copied to clipboard"); }
+    catch { toast("Copy the address bar link to share"); }
   });
 
   /* ---------- Button glow follows cursor ---------- */
