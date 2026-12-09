@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Acre | Turning Menifee's empty land into places to play</title>
+  <meta name="description" content="Open Acre is a (fictional) community land fund for Menifee, California. We buy vacant land, keep the best of it as parks, and sell the rest at near cost to local builders. Every sale funds the next lot.">
+  <meta name="theme-color" content="#F3EBDC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='9' fill='%23F3EBDC' stroke='%231B2A22' stroke-width='2.5'/%3E%3Crect x='20' y='20' width='17' height='17' rx='0' fill='%232E5B45'/%3E%3Ccircle cx='13' cy='13' r='5' fill='%23C4532E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner wrap">
+      <a href="#top" class="brand" aria-label="Open Acre, back to top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="3" y="3" width="34" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <rect class="bm-fill" x="20" y="20" width="17" height="17" fill="#2E5B45"/>
+          <circle cx="13" cy="13" r="5" fill="#C4532E"/>
+        </svg>
+        <span>Open&nbsp;Acre</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#plan">The Plan</a></li>
+          <li><a href="#parcelwise">Parcel Wise</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#proof">Proof</a></li>
+          <li class="nav-donate-mobile"><a href="#donate">Donate</a></li>
+        </ul>
+      </nav>
+      <a href="#donate" class="btn btn-clay btn-sm nav-cta">Donate</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <svg class="topo" id="topo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> A community land fund for Menifee, California</p>
+          <h1 class="hero-title" id="heroTitle">
+            <span class="line"><span style="--i:0">Empty land</span></span>
+            <span class="line"><span style="--i:1">is a <em class="squiggle">promise</em></span></span>
+            <span class="line"><span style="--i:2">we haven't kept.</span></span>
+          </h1>
+          <p class="lede hero-fade" style="--d:700ms">
+            Menifee has added more than 40,000 residents since 2010, but parks, fields and places to gather haven't kept up.
+            Open Acre buys vacant land, keeps the best of it as parks, and puts the rest in the hands of local builders.
+            <strong>Every sale funds the next lot.</strong>
+          </p>
+          <div class="hero-ctas hero-fade" style="--d:850ms">
+            <a href="#donate" class="btn btn-clay">
+              Fund a lot
+              <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#plan" class="btn btn-ghost">See how it works</a>
+          </div>
+          <dl class="hero-stats hero-fade" style="--d:1000ms">
+            <div><dt>Residents (2026)</dt><dd>117,847<sup><a href="#src-2">2</a></sup></dd></div>
+            <div><dt>Land still vacant</dt><dd>~38%<sup><a href="#src-3">3</a></sup></dd></div>
+            <div><dt>Park acres per 1,000</dt><dd>2.1 <span class="of">/ 5</span><sup><a href="#src-6">6</a></sup></dd></div>
+          </dl>
+        </div>
+
+        <figure class="hero-map hero-fade" style="--d:400ms">
+          <div class="map-card">
+            <div class="map-head">
+              <span class="mono">Neighborhood&nbsp;/&nbsp;Concept</span>
+              <span class="mono map-count"><span id="mapCount">0</span> lots put to use</span>
+            </div>
+            <svg id="parcelMap" viewBox="0 0 400 400" role="img" aria-label="Animated illustration: empty lots in a neighborhood turn, one by one, into parks and local businesses.">
+              <defs>
+                <pattern id="dry" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <path d="M0 0V8" stroke="#C9B18A" stroke-width="1.4"/>
+                </pattern>
+              </defs>
+            </svg>
+            <ul class="map-legend">
+              <li><span class="sw sw-empty"></span>Vacant</li>
+              <li><span class="sw sw-park"></span>Park &amp; fields</li>
+              <li><span class="sw sw-biz"></span>Local business</li>
+              <li><span class="sw sw-home"></span>Existing</li>
+            </ul>
+          </div>
+          <figcaption class="mono cap">Illustration: how a revolving land fund fills a neighborhood.</figcaption>
+        </figure>
+      </div>
+
+      <a href="#problem" class="scroll-cue" aria-label="Scroll to the problem">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-label="Key facts">
+      <div class="marquee-track">
+        <ul>
+          <li>38% of Menifee is undeveloped</li>
+          <li>$599.9M in spending leaves town every year</li>
+          <li>2.1 park acres per 1,000 residents. The city's goal is 5</li>
+          <li>Population up 52% since 2010</li>
+          <li>41-minute average commute</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>38% of Menifee is undeveloped</li>
+          <li>$599.9M in spending leaves town every year</li>
+          <li>2.1 park acres per 1,000 residents. The city's goal is 5</li>
+          <li>Population up 52% since 2010</li>
+          <li>41-minute average commute</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="problem dark" id="problem" aria-labelledby="problemTitle">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">01 / The problem</p>
+          <h2 id="problemTitle">Menifee is growing faster than its <em>places to play.</em></h2>
+          <p class="section-lede">The people arrived. The parks, fields and gathering places didn't. Here's what the city's own numbers show.</p>
+        </div>
+
+        <div class="panels">
+          <!-- Population -->
+          <article class="panel panel-pop" data-reveal>
+            <header>
+              <p class="mono label">Population</p>
+              <p class="big"><span data-count="52" data-prefix="+" data-suffix="%">+52%</span></p>
+              <p class="panel-sub">since 2010, from 77,519 to 117,847 people.<sup><a href="#src-1">1</a>,<a href="#src-2">2</a></sup></p>
+            </header>
+            <div class="bars" role="img" aria-label="Bar chart. Menifee population: 77,519 in 2010; 102,527 in 2020; 115,813 in 2025; 117,847 in 2026.">
+              <div class="bar" style="--h:65.8%"><span class="bar-val mono">77.5K</span><span class="bar-fill"></span><span class="bar-x mono">2010</span></div>
+              <div class="bar" style="--h:87%"><span class="bar-val mono">102.5K</span><span class="bar-fill"></span><span class="bar-x mono">2020</span></div>
+              <div class="bar" style="--h:98.3%"><span class="bar-val mono">115.8K</span><span class="bar-fill"></span><span class="bar-x mono">2025</span></div>
+              <div class="bar bar-hot" style="--h:100%"><span class="bar-val mono">117.8K</span><span class="bar-fill"></span><span class="bar-x mono">2026</span></div>
+            </div>
+          </article>
+
+          <!-- Parks gap -->
+          <article class="panel panel-parks" data-reveal>
+            <p class="mono label">Park access</p>
+            <p class="big"><span data-count="2.1" data-decimals="1">2.1</span><span class="big-unit">acres</span></p>
+            <p class="panel-sub">of park per 1,000 residents. The city's own General Plan asks for <strong>5</strong>.<sup><a href="#src-5">5</a>,<a href="#src-6">6</a></sup></p>
+            <div class="hbars">
+              <div class="hbar">
+                <div class="hbar-top"><span>City standard</span><span class="mono">5.0</span></div>
+                <div class="hbar-track"><span class="hbar-fill goal" style="--w:100%"></span></div>
+              </div>
+              <div class="hbar">
+                <div class="hbar-top"><span>Menifee today</span><span class="mono">~2.1</span></div>
+                <div class="hbar-track"><span class="hbar-fill now" style="--w:42%"></span></div>
+              </div>
+            </div>
+            <p class="callout"><span class="mono">GAP</span> roughly <strong>340 acres</strong> of parks the city doesn't have.</p>
+          </article>
+
+          <!-- Vacant -->
+          <article class="panel panel-vacant" data-reveal>
+            <p class="mono label">Vacant land</p>
+            <p class="big"><span data-count="38" data-suffix="%">38%</span></p>
+            <p class="panel-sub">of the city's acres were vacant, and only <strong>0.9%</strong> were retail.<sup><a href="#src-3">3</a>,<a href="#src-4">4</a></sup></p>
+            <div class="waffle" id="waffle" role="img" aria-label="Grid of 100 squares, 38 highlighted, showing 38 percent of land is vacant."></div>
+          </article>
+
+          <!-- Leakage -->
+          <article class="panel panel-leak" data-reveal>
+            <div class="leak-grid">
+              <div class="ring-wrap">
+                <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                  <circle cx="60" cy="60" r="52" class="ring-fg" style="--p:.526"/>
+                </svg>
+                <div class="ring-label">
+                  <span class="mono">52.6%</span>
+                  <small>of retail demand goes unmet in town</small>
+                </div>
+              </div>
+              <div>
+                <p class="mono label">Money leaving town</p>
+                <p class="big"><span data-count="599.9" data-decimals="1" data-prefix="$" data-suffix="M">$599.9M</span></p>
+                <p class="panel-sub">a year in resident spending goes to shops and restaurants <em>outside</em> Menifee.<sup><a href="#src-9">9</a></sup></p>
+                <ul class="mini-facts">
+                  <li><span class="mono">$42.0M</span> on restaurants &amp; bars alone</li>
+                  <li><span class="mono">41 min</span> average commute vs. 33 countywide<sup><a href="#src-10">10</a></sup></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUOTE ============ -->
+    <section class="quote" aria-label="Community voice">
+      <div class="wrap">
+        <blockquote>
+          <p class="quote-text" id="quoteText">&ldquo;There's not enough fields.&rdquo;</p>
+          <footer class="mono">
+            Youth league volunteer, at a public meeting in August 2026, after three baseball fields were cut from the Menifee Valley Sports Park plan.<sup><a href="#src-8">8</a></sup>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ PLAN ============ -->
+    <section class="plan" id="plan" aria-labelledby="planTitle">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">02 / The plan</p>
+          <h2 id="planTitle">One dollar, <em>used again and again.</em></h2>
+          <p class="section-lede">Open Acre is a revolving land fund. Donations buy land. Land becomes parks or local businesses. The small margin on each sale buys the next lot.</p>
+        </div>
+
+        <div class="plan-grid">
+          <div class="cycle-wrap" data-reveal>
+            <svg class="cycle" id="cycle" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="182" class="cycle-outer"/>
+              <circle cx="200" cy="200" r="150" class="cycle-track"/>
+              <circle cx="200" cy="200" r="150" class="cycle-progress" id="cycleProgress"/>
+              <g class="cycle-nodes">
+                <g class="cnode" data-step="0" transform="translate(200 50)"><circle r="26"/><text y="6">01</text></g>
+                <g class="cnode" data-step="1" transform="translate(350 200)"><circle r="26"/><text y="6">02</text></g>
+                <g class="cnode" data-step="2" transform="translate(200 350)"><circle r="26"/><text y="6">03</text></g>
+                <g class="cnode" data-step="3" transform="translate(50 200)"><circle r="26"/><text y="6">04</text></g>
+              </g>
+              <g class="cycle-center">
+                <text x="200" y="188" class="cc-small">REVOLVING</text>
+                <text x="200" y="224" class="cc-big">Land Fund</text>
+              </g>
+            </svg>
+          </div>
+
+          <ol class="steps" id="steps">
+            <li>
+              <button class="step is-active" data-step="0" aria-pressed="true">
+                <span class="step-num mono">01</span>
+                <span class="step-body">
+                  <span class="step-title">Find</span>
+                  <span class="step-text"><span>Parcel Wise, our parcel research tool, maps vacant lots and flags the ones in neighborhoods farthest from a park.</span></span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="step" data-step="1" aria-pressed="false">
+                <span class="step-num mono">02</span>
+                <span class="step-body">
+                  <span class="step-title">Buy</span>
+                  <span class="step-text"><span>Donations purchase the land. We work with the City of Menifee so each lot fits the city's plans and zoning.</span></span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="step" data-step="2" aria-pressed="false">
+                <span class="step-num mono">03</span>
+                <span class="step-body">
+                  <span class="step-title">Keep or sell</span>
+                  <span class="step-text"><span>Lots in park-poor areas become fields, trails and play spaces. The rest sell at near cost to builders that serve residents, with local businesses first in line.</span></span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="step" data-step="3" aria-pressed="false">
+                <span class="step-num mono">04</span>
+                <span class="step-body">
+                  <span class="step-title">Reinvest</span>
+                  <span class="step-text"><span>The small margin from every sale goes straight into the next purchase. The fund keeps working long after the first donation.</span></span>
+                </span>
+              </button>
+            </li>
+          </ol>
+        </div>
+
+        <div class="split">
+          <article class="split-card keep" data-reveal>
+            <p class="mono label">What we keep</p>
+            <h3>Parks for the people already here.</h3>
+            <ul class="icon-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 6 13h4l-3 5h10l-3-5h4L12 3Zm0 15v3"/></svg>Neighborhood parks &amp; shade</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M12 6v12M3 10h3v4H3m18-4h-3v4h3"/><circle cx="12" cy="12" r="2"/></svg>Sports fields for youth leagues</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c3-6 5-8 8-8s5-4 8-8M7 20h.01M12 16h.01M17 9h.01"/></svg>Walking &amp; biking trails</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8m0 0c0-4 3-6 7-6 0 4-3 6-7 6Zm0 0c0-3-2-5-6-5 0 3 2 5 6 5ZM5 21h14"/></svg>Community gardens</li>
+            </ul>
+          </article>
+          <article class="split-card sell" data-reveal>
+            <p class="mono label">What we sell, at near cost</p>
+            <h3>Places to go without leaving town.</h3>
+            <ul class="icon-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6"/></svg>Family entertainment</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8m-3-8v5a3 3 0 0 0 6 0V3M7 11v10m10-18c-2 0-3 3-3 7h3v11"/></svg>Local restaurants</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>Gyms &amp; studios</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.5-5h-15L3 9Zm1 0v11h16V9M9 20v-6h6v6"/></svg>Small, Menifee-owned shops</li>
+            </ul>
+            <p class="split-note"><strong>Local first:</strong> Menifee-owned businesses get the first offer on every lot we sell.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARCEL WISE ============ -->
+    <section class="pw dark" id="parcelwise" aria-labelledby="pwTitle">
+      <div class="wrap pw-grid">
+        <div class="pw-copy" data-reveal>
+          <p class="eyebrow">03 / Our tool</p>
+          <h2 id="pwTitle">Built in Menifee: <em>Parcel&nbsp;Wise.</em></h2>
+          <p class="section-lede">Every dollar should go where it's needed most. Parcel Wise is our parcel research tool. It helps us find vacant lots, check their size and zoning, and see which neighborhoods are farthest from a park.</p>
+          <ul class="pw-points">
+            <li><span class="mono">A</span> Finds vacant parcels across the city</li>
+            <li><span class="mono">B</span> Checks size, zoning and nearby schools</li>
+            <li><span class="mono">C</span> Scores each lot for park need vs. business fit</li>
+          </ul>
+        </div>
+
+        <div class="pw-ui" data-reveal aria-label="Illustration of the Parcel Wise interface with sample data" role="img">
+          <div class="pw-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono">parcelwise / scan</span>
+            <span class="mono pw-live"><span class="pulse-dot"></span>Scanning</span>
+          </div>
+          <div class="pw-body">
+            <div class="pw-map">
+              <svg viewBox="0 0 320 260" aria-hidden="true">
+                <g class="pw-streets">
+                  <path d="M0 70H320M0 170H320M90 0V260M210 0V260M0 230 L320 120"/>
+                </g>
+                <g class="pw-lots">
+                  <rect x="8" y="8" width="72" height="52" rx="4"/>
+                  <rect x="100" y="8" width="100" height="52" rx="4"/>
+                  <rect x="220" y="8" width="92" height="52" rx="4"/>
+                  <rect x="8" y="80" width="72" height="80" rx="4"/>
+                  <rect x="220" y="80" width="92" height="80" rx="4"/>
+                  <rect x="8" y="180" width="72" height="72" rx="4"/>
+                  <rect x="100" y="180" width="100" height="40" rx="4"/>
+                </g>
+                <rect x="100" y="80" width="100" height="80" rx="4" class="pw-target"/>
+                <rect x="100" y="80" width="100" height="80" rx="4" class="pw-target-ring"/>
+                <rect x="0" y="0" width="320" height="3" class="pw-scan"/>
+              </svg>
+            </div>
+            <div class="pw-panel">
+              <p class="mono pw-tag">Sample parcel</p>
+              <dl>
+                <div><dt>Status</dt><dd><span class="chip chip-clay">Vacant</span></dd></div>
+                <div><dt>Size</dt><dd class="mono">4.2 ac</dd></div>
+                <div><dt>Nearest park</dt><dd class="mono">1.3 mi</dd></div>
+                <div><dt>Schools nearby</dt><dd class="mono">2</dd></div>
+              </dl>
+              <div class="pw-score">
+                <div class="pw-score-top"><span>Park need</span><span class="mono" data-count="86">86</span></div>
+                <div class="pw-meter"><span style="--w:86%"></span></div>
+                <div class="pw-score-top"><span>Business fit</span><span class="mono" data-count="41">41</span></div>
+                <div class="pw-meter biz"><span style="--w:41%"></span></div>
+              </div>
+              <p class="pw-verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Recommend: keep as park</p>
+            </div>
+          </div>
+          <p class="mono pw-foot">Illustration with sample data, not a real parcel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="projects" id="projects" aria-labelledby="projTitle">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">04 / Projects</p>
+          <h2 id="projTitle">From <em>dirt lot</em> to Saturday morning.</h2>
+          <p class="section-lede">Drag the slider to see what one lot could become. These are concept projects that show the kind of work the fund would do.</p>
+        </div>
+
+        <div class="ba" id="ba" style="--pos:50%" data-reveal>
+          <!-- AFTER (bottom layer) -->
+          <svg class="ba-layer ba-after" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="With Open Acre: a green sports field, trees, a playground, a walking path and a row of local shops.">
+            <defs>
+              <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDEBD8"/><stop offset="1" stop-color="#F3EBDC"/></linearGradient>
+            </defs>
+            <rect width="800" height="440" fill="url(#skyA)"/>
+            <circle cx="640" cy="92" r="36" fill="#E6A53C"/>
+            <path d="M0 220 C90 165 170 185 240 148 C320 105 380 158 450 138 C540 112 600 172 690 148 C740 134 770 148 800 138 V300 H0Z" fill="#9DB59A"/>
+            <path d="M0 250 C120 222 220 242 330 226 C460 206 560 244 800 222 V320 H0Z" fill="#7FA078"/>
+            <rect y="282" width="800" height="158" fill="#6E9A5C"/>
+            <path d="M0 410 C140 380 260 400 380 372 C480 350 560 380 800 356 V440 H0Z" fill="#E3D3B0"/>
+            <!-- field -->
+            <g transform="translate(70 300)">
+              <rect width="360" height="92" rx="4" fill="#7DAA68" stroke="#F3EBDC" stroke-width="3"/>
+              <path d="M180 0V92" stroke="#F3EBDC" stroke-width="3"/>
+              <circle cx="180" cy="46" r="18" fill="none" stroke="#F3EBDC" stroke-width="3"/>
+              <rect x="0" y="26" width="34" height="40" fill="none" stroke="#F3EBDC" stroke-width="3"/>
+              <rect x="326" y="26" width="34" height="40" fill="none" stroke="#F3EBDC" stroke-width="3"/>
+              <circle cx="122" cy="40" r="5" fill="#C4532E"/><rect x="119" y="45" width="6" height="12" rx="2" fill="#1B2A22"/>
+              <circle cx="232" cy="58" r="5" fill="#2E5B45"/><rect x="229" y="63" width="6" height="12" rx="2" fill="#1B2A22"/>
+              <circle cx="96" cy="64" r="5" fill="#E6A53C"/><rect x="93" y="69" width="6" height="12" rx="2" fill="#1B2A22"/>
+              <circle cx="200" cy="52" r="3.5" fill="#fff"/>
+            </g>
+            <!-- trees -->
+            <g>
+              <rect x="36" y="250" width="6" height="40" fill="#5B4636"/><circle cx="39" cy="246" r="24" fill="#2E5B45"/>
+              <rect x="470" y="248" width="6" height="42" fill="#5B4636"/><circle cx="473" cy="242" r="26" fill="#3E7459"/>
+              <rect x="512" y="262" width="5" height="30" fill="#5B4636"/><circle cx="514" cy="258" r="18" fill="#2E5B45"/>
+              <rect x="452" y="330" width="6" height="40" fill="#5B4636"/><circle cx="455" cy="324" r="22" fill="#2E5B45"/>
+            </g>
+            <!-- playground -->
+            <g transform="translate(500 296)" stroke="#1B2A22" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M0 52V8h34v44M0 8l17-14 17 14"/>
+              <path d="M34 22c18 0 24 30 46 30" stroke="#E6A53C" stroke-width="6"/>
+              <path d="M-26 52V18h20M-16 18v22"/>
+            </g>
+            <!-- shops -->
+            <g transform="translate(610 226)">
+              <rect width="180" height="70" fill="#F3EBDC"/>
+              <rect y="-8" width="180" height="10" fill="#1B2A22"/>
+              <path d="M0 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#C4532E"/>
+              <path d="M45 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#E6A53C"/>
+              <path d="M90 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#2E5B45"/>
+              <path d="M135 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#C4532E"/>
+              <rect x="8" y="32" width="28" height="22" fill="#9DB59A"/><rect x="54" y="32" width="28" height="38" fill="#3F4D45"/>
+              <rect x="98" y="32" width="28" height="22" fill="#9DB59A"/><rect x="144" y="32" width="28" height="38" fill="#3F4D45"/>
+            </g>
+            <g>
+              <circle cx="560" cy="380" r="5" fill="#1B2A22"/><rect x="557" y="385" width="6" height="14" rx="2" fill="#C4532E"/>
+              <circle cx="576" cy="383" r="4" fill="#1B2A22"/><rect x="573.5" y="387" width="5" height="11" rx="2" fill="#2E5B45"/>
+              <circle cx="300" cy="400" r="5" fill="#1B2A22"/><rect x="297" y="405" width="6" height="14" rx="2" fill="#E6A53C"/>
+            </g>
+          </svg>
+
+          <!-- BEFORE (top layer, clipped) -->
+          <div class="ba-before-wrap">
+            <svg class="ba-layer ba-before" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Today: a fenced, empty dirt lot with dry weeds and a vacant lot sign.">
+              <defs>
+                <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E0C2"/><stop offset="1" stop-color="#EAD3AC"/></linearGradient>
+                <pattern id="chain" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <path d="M0 0 12 12M12 0 0 12" stroke="#8C7B66" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="800" height="440" fill="url(#skyB)"/>
+              <circle cx="640" cy="92" r="36" fill="#F0B45A" opacity=".9"/>
+              <path d="M0 220 C90 165 170 185 240 148 C320 105 380 158 450 138 C540 112 600 172 690 148 C740 134 770 148 800 138 V300 H0Z" fill="#C9A486"/>
+              <path d="M0 250 C120 222 220 242 330 226 C460 206 560 244 800 222 V320 H0Z" fill="#B58D6E"/>
+              <rect y="282" width="800" height="158" fill="#D9BE90"/>
+              <g stroke="#B99A68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M110 360l28 10 18-9 26 15 20-4"/>
+                <path d="M380 330l22 12 30-6 14 14"/>
+                <path d="M520 400l26-8 22 12 30-6"/>
+                <path d="M240 410l18-12 26 6"/>
+              </g>
+              <!-- fence -->
+              <rect x="0" y="236" width="800" height="54" fill="url(#chain)" opacity=".75"/>
+              <path d="M0 236H800" stroke="#7A6A56" stroke-width="3"/>
+              <g fill="#7A6A56">
+                <rect x="38" y="232" width="5" height="60"/><rect x="158" y="232" width="5" height="60"/><rect x="278" y="232" width="5" height="60"/>
+                <rect x="398" y="232" width="5" height="60"/><rect x="518" y="232" width="5" height="60"/><rect x="638" y="232" width="5" height="60"/>
+                <rect x="758" y="232" width="5" height="60"/>
+              </g>
+              <!-- weeds -->
+              <g stroke="#A0895E" stroke-width="2.5" fill="none" stroke-linecap="round">
+                <path d="M80 320v-16m4 16 6-14m-12 14-7-12"/>
+                <path d="M300 352v-18m4 18 8-14m-14 14-8-12"/>
+                <path d="M610 330v-16m4 16 6-14m-12 14-7-12"/>
+                <path d="M700 392v-18m4 18 8-14m-14 14-8-12"/>
+                <path d="M450 380v-14m4 14 6-10m-12 10-6-9"/>
+              </g>
+              <!-- tumbleweed -->
+              <g transform="translate(200 352)" stroke="#9A7E52" stroke-width="2" fill="none">
+                <circle r="20"/><path d="M-16-10c10 8 22 6 30-4M-18 6c12-6 26-2 34 8M-6-19c-4 12 2 28 12 36M8-18c-8 10-10 26-4 36"/>
+              </g>
+              <!-- sign -->
+              <g transform="translate(560 270)">
+                <rect x="40" y="30" width="6" height="90" fill="#5B4636"/>
+                <rect x="0" y="0" width="120" height="58" rx="4" fill="#C4532E"/>
+                <text x="60" y="25" text-anchor="middle" fill="#F3EBDC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500">VACANT LOT</text>
+                <text x="60" y="44" text-anchor="middle" fill="#F3EBDC" font-family="JetBrains Mono, monospace" font-size="10">NO TRESPASSING</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="ba-handle" aria-hidden="true">
+            <span class="ba-knob">
+              <svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <span class="ba-tag ba-tag-l mono">Today</span>
+          <span class="ba-tag ba-tag-r mono">With Open Acre</span>
+          <label class="sr-only" for="baRange">Compare the lot today with the planned park</label>
+          <input type="range" id="baRange" min="0" max="100" value="50" step="1">
+        </div>
+        <p class="mono cap center">Concept / Lot 01: neighborhood fields, playground and a row of local shops.</p>
+
+        <div class="concepts">
+          <article class="concept" data-reveal>
+            <div class="concept-art art-1" aria-hidden="true">
+              <svg viewBox="0 0 300 180">
+                <rect width="300" height="180" fill="#E9DDC7"/>
+                <rect x="20" y="40" width="260" height="110" rx="8" fill="#F3EBDC"/>
+                <rect x="40" y="70" width="90" height="70" fill="#C4532E"/><rect x="140" y="80" width="60" height="60" fill="#E6A53C"/><rect x="210" y="60" width="50" height="80" fill="#2E5B45"/>
+                <rect x="40" y="140" width="220" height="10" fill="#1B2A22"/>
+                <circle cx="150" cy="40" r="16" fill="#9DB59A"/>
+              </svg>
+            </div>
+            <div class="concept-body">
+              <p class="mono label">Concept / Lot 02</p>
+              <h3>Corner Commons</h3>
+              <p>A food hall and plaza for local restaurants. It answers the $42M a year residents spend eating out of town.</p>
+              <span class="chip">Sell / Local business</span>
+            </div>
+          </article>
+          <article class="concept" data-reveal>
+            <div class="concept-art art-2" aria-hidden="true">
+              <svg viewBox="0 0 300 180">
+                <rect width="300" height="180" fill="#DDEBD8"/>
+                <path d="M0 120 C60 80 110 100 160 70 C210 40 250 70 300 50 V180 H0Z" fill="#9DB59A"/>
+                <path d="M0 150 C60 130 120 150 180 120 C230 96 260 120 300 104" stroke="#F3EBDC" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
+                <circle cx="60" cy="110" r="14" fill="#2E5B45"/><circle cx="230" cy="80" r="12" fill="#2E5B45"/><circle cx="250" cy="90" r="9" fill="#3E7459"/>
+              </svg>
+            </div>
+            <div class="concept-body">
+              <p class="mono label">Concept / Lot 03</p>
+              <h3>Foothill Trailhead</h3>
+              <p>A trailhead with shade and parking that links neighborhoods to the hills, kept as open space for good.</p>
+              <span class="chip chip-moss">Keep / Trail</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROOF ============ -->
+    <section class="proof" id="proof" aria-labelledby="proofTitle">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">05 / Proof it works</p>
+          <h2 id="proofTitle">This isn't a new idea. <em>It's a proven one.</em></h2>
+          <p class="section-lede">Land banks and land funds already turn empty property into community value across the country, and Menifee itself is already buying land to keep it open.</p>
+        </div>
+        <div class="proof-grid">
+          <article class="proof-card" data-reveal>
+            <p class="big"><span data-count="300" data-suffix="+">300+</span></p>
+            <p>land banks and land banking programs operate across the U.S., returning vacant property to productive use.<sup><a href="#src-13">13</a></sup></p>
+          </article>
+          <article class="proof-card" data-reveal>
+            <p class="big"><span data-count="395" data-prefix="$" data-suffix="M">$395M</span></p>
+            <p>in private investment followed Ohio's Cuyahoga Land Bank, which handled 14,000+ properties in 15 years.<sup><a href="#src-14">14</a></sup></p>
+          </article>
+          <article class="proof-card hot" data-reveal>
+            <p class="big"><span data-count="398">398</span><span class="big-unit">acres</span></p>
+            <p>The City of Menifee bought 398 acres in 2025 for $1.15M (about $2,900 per acre) to keep as open space for good.<sup><a href="#src-12">12</a></sup></p>
+          </article>
+        </div>
+        <p class="proof-note" data-reveal>California's <strong>Surplus Land Act</strong> already requires cities to offer surplus public land for affordable housing and parks first.<sup><a href="#src-15">15</a></sup> Open Acre would bring the same idea to <em>private</em> vacant land.</p>
+      </div>
+    </section>
+
+    <!-- ============ DONATE ============ -->
+    <section class="donate dark" id="donate" aria-labelledby="donateTitle">
+      <div class="wrap donate-grid">
+        <div class="donate-copy" data-reveal>
+          <p class="eyebrow">06 / Give</p>
+          <h2 id="donateTitle">Fund the <em>next lot.</em></h2>
+          <p class="section-lede">We show where every dollar goes. Here's our planned split for each $100 you give.</p>
+
+          <div class="alloc" id="alloc">
+            <div class="alloc-bar" role="img" aria-label="Planned allocation of each 100 dollars: 70 to land purchases, 15 to park build-out, 10 to operations, 5 to community outreach.">
+              <span style="--w:70%" class="a1"></span>
+              <span style="--w:15%" class="a2"></span>
+              <span style="--w:10%" class="a3"></span>
+              <span style="--w:5%" class="a4"></span>
+            </div>
+            <ul class="alloc-legend">
+              <li><i class="a1"></i><span class="mono">$70</span> Land purchases</li>
+              <li><i class="a2"></i><span class="mono">$15</span> Park build-out</li>
+              <li><i class="a3"></i><span class="mono">$10</span> Operations</li>
+              <li><i class="a4"></i><span class="mono">$5</span> Community outreach</li>
+            </ul>
+            <p class="mono cap">Planned allocation</p>
+          </div>
+        </div>
+
+        <form class="donate-card" id="donateForm" data-reveal novalidate>
+          <fieldset class="freq">
+            <legend class="sr-only">Donation frequency</legend>
+            <input type="radio" name="freq" id="fOnce" value="once" checked><label for="fOnce">One time</label>
+            <input type="radio" name="freq" id="fMonth" value="month"><label for="fMonth">Monthly</label>
+            <span class="freq-pill" aria-hidden="true"></span>
+          </fieldset>
+
+          <fieldset class="amounts">
+            <legend class="field-label">Choose an amount</legend>
+            <div class="amount-grid">
+              <input type="radio" name="amt" id="a25" value="25"><label for="a25">$25</label>
+              <input type="radio" name="amt" id="a50" value="50"><label for="a50">$50</label>
+              <input type="radio" name="amt" id="a100" value="100" checked><label for="a100">$100</label>
+              <input type="radio" name="amt" id="a250" value="250"><label for="a250">$250</label>
+            </div>
+          </fieldset>
+
+          <label class="field-label" for="custom">Or enter your own</label>
+          <div class="custom-wrap">
+            <span aria-hidden="true">$</span>
+            <input type="number" id="custom" min="1" step="1" inputmode="numeric" placeholder="Other amount">
+          </div>
+
+          <div class="impact" aria-live="polite">
+            <p class="impact-num"><span id="impactSqft">87</span> <small>sq ft</small></p>
+            <p class="impact-text">of future park land <span id="impactPer"></span></p>
+          </div>
+          <p class="hint">Estimate assumes $50,000 per acre, within the $35K–$490K range of 2026 local listings.<sup><a href="#src-11">11</a></sup></p>
+
+          <button type="submit" class="btn btn-clay btn-block" id="donateBtn">
+            Donate <span id="donateAmt">$100</span>
+            <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="mono fine">Student project: no payment is collected.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ INVOLVED ============ -->
+    <section class="involved" aria-labelledby="invTitle">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">07 / Get involved</p>
+          <h2 id="invTitle">Money helps. <em>So do you.</em></h2>
+        </div>
+        <div class="inv-grid">
+          <article class="inv" data-reveal>
+            <span class="inv-num mono">01</span>
+            <h3>Show up</h3>
+            <p>Go to a Menifee City Council meeting and say parks matter. Officials listen when residents show up.</p>
+          </article>
+          <article class="inv" data-reveal>
+            <span class="inv-num mono">02</span>
+            <h3>Clean up</h3>
+            <p>Join a lot cleanup day. A cleared lot is the first step to a park, and it's easier to picture once the weeds are gone.</p>
+          </article>
+          <article class="inv" data-reveal>
+            <span class="inv-num mono">03</span>
+            <h3>Spread the word</h3>
+            <p>Share this page with a neighbor, a coach or a business owner who'd build in Menifee.</p>
+            <button class="btn btn-ghost btn-sm" id="shareBtn" type="button">Share this page</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOURCES ============ -->
+    <section class="sources" id="sources" aria-labelledby="srcTitle">
+      <div class="wrap">
+        <div class="sources-head">
+          <h2 id="srcTitle">Sources</h2>
+          <p>Every number on this page comes from a public source. Park acres per 1,000 residents is our own calculation from sources 2 and 6.</p>
+        </div>
+        <ol class="src-list">
+          <li id="src-1"><a href="https://www.census.gov/quickfacts/fact/table/menifeecitycalifornia/POP010220" target="_blank" rel="noopener">U.S. Census Bureau, QuickFacts: Menifee city, CA (2010 &amp; 2020 Census)</a></li>
+          <li id="src-2"><a href="https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/E-1_2026_Press_Release.pdf" target="_blank" rel="noopener">California Dept. of Finance, E-1 Population Estimates, 2026</a></li>
+          <li id="src-3"><a href="https://menifee.ca.gov/DocumentCenter/View/213/AcreSummary" target="_blank" rel="noopener">City of Menifee, Land Use Acreage Summary (2010)</a></li>
+          <li id="src-4"><a href="https://files.ceqanet.lci.ca.gov/276961-4/attachment/K3c2uX_LUCXCJMt8zOUYPX_kj5pMYfBEVRjbbpdrkx4CNmRVIDynoIBbd_NlYHO6peNXHP-R28qG8WNm0" target="_blank" rel="noopener">Menifee Valley Specific Plan, Draft EIR: Land Use (2023)</a></li>
+          <li id="src-5"><a href="https://files.ceqanet.lci.ca.gov/276961-4/attachment/oxZTUdbnQjptfOFKZQufAPpXzXo8xsjHBO3HA0-yTTBMLoIv_0IBmGNTAbhLvQdmh2yAI-IYqNxOi0zo0" target="_blank" rel="noopener">Menifee Valley Specific Plan, Draft EIR: General Plan Policy OSC-1.2 (2023)</a></li>
+          <li id="src-6"><a href="https://www.menifee.ca.gov/285/Parks" target="_blank" rel="noopener">City of Menifee, Parks directory</a></li>
+          <li id="src-7"><a href="https://files.ceqanet.lci.ca.gov/275713-1/attachment/TO3U2-WSyHOs06Wa8XYzWT42unXHPBJqt3q_sosr00Rx-Cg79y9zEh0n5Ck5N04pKb2H_lGoTg_aaiRq0" target="_blank" rel="noopener">Evans Park study: city needs "an additional 381 acres" (2022)</a></li>
+          <li id="src-8"><a href="https://menifee247.com/?p=7380" target="_blank" rel="noopener">Menifee 24/7, Menifee Valley Sports Park coverage (Aug. 2026)</a></li>
+          <li id="src-9"><a href="https://www.menifeebusiness.com/wp-content/uploads/2020/02/Menifee_Retail-Demand-FINAL.pdf" target="_blank" rel="noopener">Menifee Retail Demand Study, Meyers Research (2019)</a></li>
+          <li id="src-10"><a href="https://sp.scag.ca.gov/sites/default/files/2024-05/menifee_localprofile.pdf" target="_blank" rel="noopener">SCAG, Local Profile: City of Menifee</a></li>
+          <li id="src-11"><a href="https://datausa.io/profile/geo/menifee-ca" target="_blank" rel="noopener">Data USA, Menifee, CA. Land prices from 2026 local listings.</a></li>
+          <li id="src-12"><a href="https://patch.com/california/murrieta/menifee-buys-398-acres-preserve-permanent-public-open-space" target="_blank" rel="noopener">Patch, "Menifee buys 398 acres to preserve as permanent open space" (2025)</a></li>
+          <li id="src-13"><a href="https://communityprogress.org/resources/land-banks/" target="_blank" rel="noopener">Center for Community Progress, Land Banks</a></li>
+          <li id="src-14"><a href="https://cuyahogalandbank.org/wp-content/uploads/2025/03/Cuyahoga-Land-Bank-15-Year-Impact.pdf" target="_blank" rel="noopener">Cuyahoga Land Bank, 15-Year Impact Report (2025)</a></li>
+          <li id="src-15"><a href="https://www.hcd.ca.gov/planning-and-research/public-lands/surplus-land" target="_blank" rel="noopener">California HCD, Surplus Land Act</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer dark">
+    <div class="wrap footer-grid">
+      <div>
+        <a href="#top" class="brand brand-lg" aria-label="Open Acre, back to top">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="3" y="3" width="34" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="20" y="20" width="17" height="17" fill="#9DB59A"/>
+            <circle cx="13" cy="13" r="5" fill="#C4532E"/>
+          </svg>
+          <span>Open&nbsp;Acre</span>
+        </a>
+        <p class="footer-tag">Turning Menifee's empty land into places to play, gather and shop.</p>
+      </div>
+      <div class="disclaimer">
+        <p class="mono label">About this site</p>
+        <p>Open Acre is a <strong>fictional nonprofit</strong> created for an AP English Language &amp; Composition project. It is not affiliated with or endorsed by the City of Menifee. The statistics are real and cited above. Concept projects and Parcel Wise screens are illustrations. No donations are collected.</p>
+      </div>
+    </div>
+    <div class="wrap footer-base mono">
+      <span>&copy; 2026 Open Acre (student project)</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ============ DIALOG + TOAST ============ -->
+  <dialog class="thanks" id="thanks" aria-labelledby="thanksTitle">
+    <div class="thanks-art" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#2E5B45"/><path class="check" d="m38 62 15 15 30-32" fill="none" stroke="#F3EBDC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2 id="thanksTitle">Thank you for wanting to help.</h2>
+    <p>Open Acre is a student project, so <strong>no money was collected</strong>. You'd have funded about <strong><span id="thanksSqft">87</span> sq ft</strong> of future park.</p>
+    <p>The real way to help today: show up at a Menifee City Council meeting and ask for more parks.</p>
+    <form method="dialog"><button class="btn btn-clay btn-block" value="close">Close</button></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
