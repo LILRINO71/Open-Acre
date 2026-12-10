@@ -1,0 +1,216 @@
+/* =========================================================
+   Open Acre: "The life of one lot" (pinned scroll story)
+   Markup: story.fragment.html  ·  Behavior: story.js
+   Modes (set by story.js on .st):
+     (none)       no JS: stacked captions + final illustration
+     .st--static  stacked cards, each with its own illustration
+                  (mobile < 900px, reduced motion, or no GSAP)
+     .st--pin     desktop pinned, scroll-scrubbed story
+   ========================================================= */
+
+.st {
+  --st-line: rgba(237, 229, 212, .12);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  color: var(--cream);
+  background:
+    radial-gradient(55% 60% at 72% 52%, rgba(62, 116, 89, .26), transparent 70%),
+    radial-gradient(40% 40% at 8% 10%, rgba(230, 165, 60, .07), transparent 70%),
+    radial-gradient(rgba(237, 229, 212, .07) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    var(--night);
+}
+.st::before {
+  /* thin sun hairline where the sand quote section ends */
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 1px; z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(230, 165, 60, .5), transparent);
+}
+
+.st .st-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- Head ---------- */
+.st .st-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: .78rem; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--sage);
+}
+.st .st-eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px rgba(230, 165, 60, .16); }
+.st h2 {
+  color: var(--cream);
+  margin-top: 16px;
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+}
+.st h2 em { color: var(--sun); }
+.st sup a { color: var(--sun); }
+.st :focus-visible { outline-color: var(--sun); }
+
+/* ---------- Captions (shared) ---------- */
+.st .st-steps { margin: 0; padding: 0; list-style: none; }
+.st .st-num {
+  font-family: var(--font-mono); font-size: .76rem; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--sun);
+  margin-bottom: 10px;
+}
+.st .st-num span { color: var(--cream-muted); }
+.st .st-step-title {
+  font-family: var(--font-display); font-weight: 450;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.08; letter-spacing: -.02em;
+  font-variation-settings: "opsz" 96;
+  color: var(--cream);
+}
+.st .st-step-lead { margin-top: 14px; font-size: clamp(1.05rem, 1.35vw, 1.22rem); line-height: 1.5; color: var(--cream); max-width: 32rem; }
+.st .st-step-lead strong { color: var(--sun); font-weight: 600; }
+.st .st-step-sub { margin-top: 12px; font-size: .98rem; line-height: 1.6; color: var(--cream-muted); max-width: 30rem; }
+
+/* ---------- Illustration text + details ---------- */
+.st .st-art { display: block; width: 100%; height: auto; overflow: hidden; }
+.st .st-art text { font-family: var(--font-mono); }
+.st .st-shoptxt { font-size: 6.4px; font-weight: 500; letter-spacing: .14em; }
+.st .st-ringtxt { font-size: 9.4px; font-weight: 500; letter-spacing: 2.1px; }
+.st .st-art .st-stamptxt { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: .06em; }
+.st .st-stampsub { font-size: 8px; font-weight: 500; letter-spacing: .32em; }
+.st .st-signtxt { font-size: 11px; font-weight: 500; letter-spacing: .14em; }
+.st .st-signsub { font-size: 4.8px; letter-spacing: .14em; }
+.st .st-chiplabel { font-size: 8.5px; font-weight: 500; letter-spacing: .14em; fill: var(--cream-muted); }
+.st .st-chiplabel-sun { fill: var(--sun); }
+.st .st-chiplabel-ink { fill: var(--ink); }
+.st .st-art .st-chipval { font-family: var(--font-display); font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
+.st .st-art .st-cointxt { font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+.st .st-figcap {
+  margin-top: 10px; text-align: right;
+  font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; color: var(--cream-muted);
+}
+
+/* ---------- Static illustration states (data-stage="1".."5") ----------
+   Live mode uses data-stage="live" and GSAP drives everything. */
+.st .st-art:not([data-stage="live"]) :is(.st-dry, .st-tumble, .st-fence, .st-sign, .st-outline, .st-scan, .st-hl, .st-chips, .st-stamp, .st-impact, .st-split, .st-park, .st-trees, .st-plaza, .st-shopwrap, .st-pop, .st-flow, .st-coin, .st-next, .st-nextlabel, .st-sold, .st-pulse) {
+  opacity: 0; visibility: hidden;
+}
+.st .st-art[data-stage="1"] :is(.st-dry, .st-tumble, .st-fence, .st-sign, .st-outline),
+.st .st-art[data-stage="2"] :is(.st-dry, .st-tumble, .st-fence, .st-sign, .st-outline, .st-scan, .st-hl, .st-chips),
+.st .st-art[data-stage="3"] :is(.st-dry, .st-tumble, .st-outline, .st-stamp),
+.st .st-art[data-stage="4"] :is(.st-park, .st-trees, .st-plaza, .st-shopwrap, .st-pop),
+.st .st-art[data-stage="5"] :is(.st-park, .st-trees, .st-plaza, .st-shopwrap, .st-pop, .st-flow, .st-coin, .st-next, .st-nextlabel, .st-sold) {
+  opacity: 1; visibility: visible;
+}
+.st .st-art[data-stage="2"] .st-scan { transform: translate(196px, 0); }
+.st .st-art:is([data-stage="4"], [data-stage="5"]) .st-half-a { transform: translate(-7px, -3.5px); }
+.st .st-art:is([data-stage="4"], [data-stage="5"]) .st-half-b { transform: translate(7px, 3.5px); }
+
+/* ---------- Default + static layout (stacked) ---------- */
+.st .st-pin { padding: var(--section-y) 0; }
+.st .st-grid { width: min(1240px, 100%); margin-inline: auto; padding-inline: clamp(20px, 5vw, 48px); }
+.st .st-head { max-width: 820px; margin-bottom: clamp(36px, 5vw, 64px); }
+.st .st-rail, .st .st-count { display: none; }
+.st .st-steps { display: grid; gap: clamp(16px, 2.4vw, 28px); }
+.st .st-step {
+  position: relative;
+  display: grid;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(237, 229, 212, .045), rgba(237, 229, 212, .015)), var(--night-2);
+  box-shadow: inset 0 0 0 1px var(--st-line), 0 30px 60px -40px rgba(0, 0, 0, .8);
+  overflow: hidden;
+}
+.st .st-step-body { padding: clamp(22px, 3.4vw, 40px); align-self: center; min-width: 0; }
+.st .st-stage { margin: clamp(28px, 4vw, 48px) 0 0; }
+.st .st-card-art {
+  margin: 0; min-width: 0;
+  background: radial-gradient(70% 70% at 55% 55%, rgba(62, 116, 89, .28), transparent 75%), rgba(0, 0, 0, .14);
+  border-bottom: 1px solid var(--st-line);
+}
+.st .st-card-art .st-art { margin-inline: auto; max-width: 640px; }
+
+.st.st--static .st-stage { display: none; }
+@media (min-width: 900px) {
+  .st.st--static .st-step { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+  .st.st--static .st-card-art { border-bottom: 0; border-right: 1px solid var(--st-line); display: grid; align-items: center; }
+}
+
+/* ---------- Pinned layout (desktop, GSAP) ---------- */
+.st.st--pin .st-pin {
+  height: 100vh;
+  padding: calc(var(--nav-h) + 2vh) 0 3vh;
+  display: flex; align-items: center;
+}
+.st.st--pin .st-grid {
+  width: min(1340px, 100%);
+  height: 100%;
+  padding-inline: clamp(24px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(330px, .74fr) minmax(0, 1.26fr);
+  gap: clamp(24px, 3.5vw, 64px);
+  align-items: center;
+}
+.st.st--pin .st-copy { display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 5vh, 52px); min-height: 0; }
+.st.st--pin .st-head { margin: 0; }
+.st.st--pin h2 { font-size: clamp(2.2rem, min(4vw, 7vh), 4rem); }
+.st.st--pin .st-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 2.4vw, 40px); }
+
+/* rail */
+.st.st--pin .st-rail { display: block; position: relative; min-height: clamp(220px, 34vh, 300px); padding-right: 4px; }
+.st .st-rail-track {
+  position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px;
+  background: rgba(237, 229, 212, .14); overflow: hidden;
+}
+.st .st-rail-fill {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(180deg, var(--sage), var(--sun));
+  transform-origin: 50% 0; transform: scaleY(0);
+}
+.st .st-dots { position: relative; height: 100%; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-between; }
+.st .st-dot { display: flex; align-items: center; gap: 12px; }
+.st .st-dot-mark {
+  position: relative; flex: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--night); box-shadow: inset 0 0 0 2px rgba(237, 229, 212, .28);
+}
+.st .st-dot-fill {
+  position: absolute; inset: 3px; border-radius: 50%; background: var(--sun);
+  box-shadow: 0 0 12px rgba(230, 165, 60, .7);
+  transform: scale(0);
+}
+.st .st-dot-label {
+  font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--cream); opacity: .4;
+}
+
+/* counter */
+.st.st--pin .st-count { display: flex; align-items: flex-start; gap: 12px; margin-bottom: clamp(8px, 2vh, 22px); }
+.st .st-count-win {
+  display: block; height: 1em; overflow: hidden;
+  font-family: var(--font-display); font-weight: 350; font-style: italic;
+  font-size: clamp(4rem, min(7.4vw, 13vh), 7.4rem); line-height: 1; letter-spacing: -.04em;
+  font-variation-settings: "opsz" 144;
+  color: var(--sun);
+  font-variant-numeric: tabular-nums;
+}
+.st .st-count-strip { display: flex; flex-direction: column; }
+.st .st-count-strip span { display: block; height: 1em; line-height: 1; padding-right: .06em; }
+.st .st-count-of { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .14em; color: var(--cream-muted); margin-top: .9em; }
+
+/* captions stack in one cell and crossfade */
+.st.st--pin .st-steps { display: grid; gap: 0; }
+.st.st--pin .st-step { grid-area: 1 / 1; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.st.st--pin .st-step-body { padding: 0; }
+.st.st--pin .st-num { display: none; }
+.st.st--pin .st-step-sub { max-width: 28rem; }
+
+/* art */
+.st.st--pin .st-stage { margin: 0; min-width: 0; align-self: center; }
+.st.st--pin .st-stage .st-art { max-height: calc(100vh - var(--nav-h) - 12vh); }
+
+/* short desktop screens */
+@media (min-width: 900px) and (max-height: 760px) {
+  .st.st--pin .st-step-sub { display: none; }
+  .st.st--pin .st-rail { min-height: 200px; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 899.98px) {
+  .st .st-step-body { padding: 22px 22px 26px; }
+  .st .st-card-art .st-art { max-width: 100%; }
+  .st .st-figcap { text-align: left; }
+}
+@media (max-width: 599.98px) {
+  .st .st-card-art .st-furn { display: none; }
+}
