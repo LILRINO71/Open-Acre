@@ -1,0 +1,70 @@
+/* Open Acre: cinematic scroll layer (Apple / DJI style) */
+
+/* scroll progress */
+.sprog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 150; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--clay), var(--sun)); pointer-events: none; }
+
+/* softer, blurrier reveals */
+[data-reveal] { filter: blur(10px); transform: translateY(46px) scale(.97); transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out), filter 1.1s var(--ease-out); }
+[data-reveal].is-in { filter: none; transform: none; }
+.no-js [data-reveal] { filter: none; }
+.gsap-own[data-reveal] { filter: none; }
+
+/* ---------- Zoom-through (DJI) ---------- */
+.cz { position: relative; background: var(--night); color: var(--cream); }
+.cz-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.cz-title { position: absolute; top: 9vh; left: 0; right: 0; z-index: 3; text-align: center; margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 8.5vw, 8.5rem); line-height: .95; letter-spacing: -.03em; color: var(--cream); padding-inline: 20px; }
+.cz-title em { color: var(--sun); font-style: italic; }
+.cz-frame { position: absolute; inset: 0; clip-path: inset(38% 30% 10% 30% round 36px); will-change: clip-path; }
+.cz-map { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; display: block; }
+.cz-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,32,26,.55) 0%, rgba(19,32,26,0) 30%, rgba(19,32,26,0) 50%, rgba(19,32,26,.85) 100%); opacity: 0; pointer-events: none; }
+.cz-hud { position: absolute; top: calc(var(--nav-h) + 14px); left: clamp(20px, 5vw, 48px); right: clamp(20px, 5vw, 48px); display: flex; justify-content: space-between; font-size: .72rem; letter-spacing: .14em; color: var(--cream); opacity: 0; }
+.cz-hud b { color: var(--sun); font-weight: 600; }
+.cz-caps { position: absolute; left: clamp(20px, 5vw, 64px); right: clamp(20px, 5vw, 64px); bottom: clamp(36px, 8vh, 90px); height: 3.4em; font-size: clamp(1.7rem, 4.4vw, 4rem); }
+.cz-cap { position: absolute; left: 0; bottom: 0; margin: 0; max-width: 16em; font-family: var(--font-display); font-weight: 500; line-height: 1.02; letter-spacing: -.02em; color: var(--cream); opacity: 0; }
+.cz-cap em { color: var(--sun); }
+.cz-cap .mono { display: block; font-family: var(--font-mono); font-size: .8rem; letter-spacing: .2em; color: var(--sage); margin-bottom: .9rem; }
+.cz-lot { transition: none; }
+
+/* ---------- Statement (Apple text fill) ---------- */
+.cs { position: relative; background: var(--night); }
+.cs-stage { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding-block: 12vh; }
+.cs-text { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.9rem, 5.2vw, 4.9rem); line-height: 1.08; letter-spacing: -.025em; color: var(--cream); max-width: 17em; }
+.cs-w { opacity: .13; transition: none; }
+.cs-text .hl .cs-w, .cs-text .hl2 .cs-w { background: linear-gradient(90deg, var(--clay-l), var(--sun)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cs-text .hl2 .cs-w { font-style: italic; }
+
+/* ---------- Horizontal gallery ---------- */
+.hz { position: relative; background: var(--sand); overflow: hidden; }
+.hz-pin { height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3.5vh, 40px); padding-top: var(--nav-h); }
+.hz-head { width: 100%; }
+.hz-title { margin: .3rem 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.1rem, 5.4vw, 4.6rem); line-height: 1; letter-spacing: -.03em; }
+.hz-title em { color: var(--clay); }
+.hz-track { display: flex; gap: clamp(16px, 2.4vw, 32px); padding-inline: max(clamp(20px, 5vw, 48px), calc((100vw - 1240px) / 2 + 48px)); width: max-content; will-change: transform; }
+.hz-card { --bg: var(--moss); --fg: var(--cream); position: relative; flex: none; width: min(78vw, 980px); height: min(58vh, 560px); border-radius: 32px; background: var(--bg); color: var(--fg); display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 2rem; padding: clamp(24px, 4vw, 56px); overflow: hidden; box-shadow: 0 30px 80px -40px rgba(19,32,26,.6); }
+.hz-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 100% 0%, rgba(255,255,255,.14), transparent 60%); pointer-events: none; }
+.hz-card h3 { margin: .6rem 0 .7rem; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 6.6vw, 6.2rem); line-height: .9; letter-spacing: -.035em; }
+.hz-card p { margin: 0; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.5; opacity: .85; max-width: 22em; }
+.hz-n { font-size: .75rem; letter-spacing: .2em; opacity: .7; }
+.hz-art { width: 100%; height: 100%; max-height: 100%; border-radius: 20px; clip-path: inset(0 round 22px); }
+.c-moss { --bg: var(--moss); }
+.c-clay { --bg: var(--clay); }
+.c-night { --bg: var(--night-2); }
+.c-sun { --bg: var(--sun); --fg: var(--ink); }
+.c-sage { --bg: var(--sage); --fg: var(--ink); }
+.c-cream { --bg: var(--cream); --fg: var(--ink); box-shadow: inset 0 0 0 1.5px var(--sand-3), 0 30px 80px -40px rgba(19,32,26,.5); }
+.hz-bar { height: 3px; }
+.hz-bar::before { content: ""; display: block; height: 3px; background: var(--sand-3); border-radius: 3px; }
+.hz-bar span { display: block; height: 3px; margin-top: -3px; border-radius: 3px; background: var(--clay); transform-origin: 0 50%; transform: scaleX(0); }
+.p-pop, .p-swing, .p-sun { transform-box: fill-box; transform-origin: 50% 100%; }
+.p-sun { transform-origin: 50% 50%; }
+.p-swing { transform-origin: 50% 0%; }
+
+@media (max-width: 760px) {
+  .hz-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; width: 84vw; height: min(64vh, 560px); gap: 1rem; padding: 26px; align-items: start; }
+  .hz-card h3 { margin: .4rem 0 .4rem; }
+  .hz-card p { font-size: .98rem; }
+  .hz-art { height: auto; align-self: end; }
+  .cz-frame { clip-path: inset(40% 14% 14% 14% round 28px); }
+  .cz-title { top: 14vh; }
+  .cz-hud span:first-child { display: none; }
+}

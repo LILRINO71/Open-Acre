@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="story.css">
   <link rel="stylesheet" href="fx.css">
+  <link rel="stylesheet" href="cine.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -129,6 +130,24 @@
       </div>
     </div>
 
+    <!-- ============ CINEMATIC ZOOM ============ -->
+    <section class="cz" id="zoom" aria-labelledby="czTitle">
+      <div class="cz-stage">
+        <h2 class="cz-title" id="czTitle"><span>Look closer</span> <em>at Menifee.</em></h2>
+        <div class="cz-frame">
+          <svg class="cz-map" id="czMap" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="cz-shade" aria-hidden="true"></div>
+          <div class="cz-hud mono" aria-hidden="true"><span>33.6971° N · 117.1853° W</span><span class="cz-alt">ALT <b id="czAlt">1,200</b> FT</span></div>
+          <div class="cz-caps">
+            <p class="cz-cap"><span class="mono">01</span>From up here, it looks like nothing.</p>
+            <p class="cz-cap"><span class="mono">02</span>Up close, it's one acre of <em>empty dirt.</em></p>
+            <p class="cz-cap"><span class="mono">03</span>To us, it's a <em>future park.</em></p>
+            <p class="cz-cap"><span class="mono">04</span>And every sale <em>buys the next one.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ MISSION & VISION ============ -->
     <section class="mv" id="mission" aria-labelledby="mvTitle">
       <div class="wrap">
@@ -151,6 +170,13 @@
           <li data-reveal><span class="mono">B</span><strong>Local first.</strong> Menifee-owned businesses get first offer on every lot we sell.</li>
           <li data-reveal><span class="mono">C</span><strong>Open books.</strong> We show where every dollar goes.</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ STATEMENT ============ -->
+    <section class="cs dark" aria-label="Why it matters">
+      <div class="cs-stage wrap">
+        <p class="cs-text" id="csText">Since 2010, Menifee has added more than <span class="hl">40,000 people.</span> The parks did not keep up. Kids drive across town to play. Families drive out of town to eat. Meanwhile, <span class="hl">38% of the city</span> sits empty. <span class="hl2">We think that's the opportunity.</span></p>
       </div>
     </section>
 
@@ -733,6 +759,43 @@
       </div>
     </section>
 
+    <!-- ============ HORIZONTAL GALLERY ============ -->
+    <section class="hz" id="become" aria-labelledby="hzTitle">
+      <div class="hz-pin">
+        <div class="hz-head wrap">
+          <p class="eyebrow mono">One lot, six futures</p>
+          <h2 id="hzTitle" class="hz-title">What one empty lot <em>can become.</em></h2>
+        </div>
+        <div class="hz-track" id="hzTrack">
+          <article class="hz-card c-moss">
+            <div class="hz-copy"><span class="mono hz-n">01 / 06</span><h3>Park</h3><p>Shade trees, grass and benches within walking distance of home.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><circle class="p-sun" cx="320" cy="70" r="34" fill="#E6A53C"/><path d="M0 220 Q100 180 200 205 T400 195 V300 H0Z" fill="#3E7459"/><path d="M0 245 Q120 215 240 238 T400 230 V300 H0Z" fill="#9DB59A"/><g class="p-pop"><rect x="78" y="168" width="8" height="50" fill="#5b3b23"/><circle cx="82" cy="150" r="34" fill="#6FA37A"/></g><g class="p-pop"><rect x="168" y="182" width="7" height="40" fill="#5b3b23"/><circle cx="171" cy="166" r="26" fill="#9DB59A"/></g><g class="p-pop"><rect x="300" y="176" width="8" height="46" fill="#5b3b23"/><circle cx="304" cy="156" r="32" fill="#6FA37A"/></g><g class="p-pop"><rect x="214" y="236" width="56" height="7" rx="3" fill="#C4532E"/><rect x="218" y="243" width="5" height="14" fill="#A3401F"/><rect x="261" y="243" width="5" height="14" fill="#A3401F"/></g></svg>
+          </article>
+          <article class="hz-card c-clay">
+            <div class="hz-copy"><span class="mono hz-n">02 / 06</span><h3>Ballfield</h3><p>Fields for youth leagues so practice doesn't mean a 30-minute drive.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M200 40 A170 170 0 0 1 370 210 L200 290 L30 210 A170 170 0 0 1 200 40Z" fill="#3E7459"/><path d="M200 120 L280 200 L200 280 L120 200Z" fill="#D9A877"/><path d="M200 150 L250 200 L200 250 L150 200Z" fill="#3E7459"/><g class="p-pop" fill="#F3EBDC"><rect x="273" y="193" width="14" height="14" transform="rotate(45 280 200)"/><rect x="193" y="113" width="14" height="14" transform="rotate(45 200 120)"/><rect x="113" y="193" width="14" height="14" transform="rotate(45 120 200)"/><path d="M193 273h14l-7 9z"/></g><circle class="p-pop" cx="200" cy="200" r="9" fill="#D9A877"/><path class="p-draw" d="M200 280 L200 60" stroke="#F3EBDC" stroke-width="2" stroke-dasharray="6 8" fill="none"/></svg>
+          </article>
+          <article class="hz-card c-night">
+            <div class="hz-copy"><span class="mono hz-n">03 / 06</span><h3>Trail</h3><p>Walking and biking paths that connect neighborhoods to each other.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M0 170 L80 90 L150 150 L230 60 L330 160 L400 110 V300 H0Z" fill="#2E5B45"/><path d="M0 210 Q120 170 220 205 T400 195 V300 H0Z" fill="#3E7459"/><path class="p-draw" d="M40 300 C120 250 60 230 170 220 S300 200 260 160 S330 120 360 110" stroke="#E6A53C" stroke-width="7" stroke-linecap="round" fill="none"/><circle class="p-sun" cx="80" cy="60" r="22" fill="#EDE5D4"/><g class="p-pop"><circle cx="262" cy="148" r="7" fill="#C4532E"/><rect x="258" y="155" width="8" height="16" rx="3" fill="#C4532E"/></g></svg>
+          </article>
+          <article class="hz-card c-sun">
+            <div class="hz-copy"><span class="mono hz-n">04 / 06</span><h3>Playground</h3><p>Swings, slides and splash pads, built where kids actually live.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="0" y="240" width="400" height="60" fill="#D9A877"/><g class="p-pop"><path d="M60 240 L100 110 L140 240" stroke="#1B2A22" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M100 110 L230 110" stroke="#1B2A22" stroke-width="8"/><path d="M200 110 L240 240" stroke="#1B2A22" stroke-width="8"/></g><g class="p-swing"><path d="M150 110 V190 M180 110 V190" stroke="#1B2A22" stroke-width="3"/><rect x="144" y="188" width="42" height="9" rx="4" fill="#C4532E"/></g><g class="p-pop"><rect x="270" y="120" width="60" height="120" fill="#2E5B45"/><path d="M330 130 Q380 180 390 240" stroke="#C4532E" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M260 120 L300 84 L340 120Z" fill="#C4532E"/></g></svg>
+          </article>
+          <article class="hz-card c-sage">
+            <div class="hz-copy"><span class="mono hz-n">05 / 06</span><h3>Garden</h3><p>Community plots where neighbors grow food and meet each other.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="0" y="150" width="400" height="150" fill="#8a6a4a"/><g fill="#5b3b23"><rect x="30" y="170" width="340" height="26" rx="6"/><rect x="30" y="215" width="340" height="26" rx="6"/><rect x="30" y="260" width="340" height="26" rx="6"/></g><g class="p-sprouts" fill="#2E5B45"></g><circle class="p-sun" cx="330" cy="70" r="30" fill="#E6A53C"/></svg>
+          </article>
+          <article class="hz-card c-cream">
+            <div class="hz-copy"><span class="mono hz-n">06 / 06</span><h3>Local shop</h3><p>Lots we sell at near cost become places to eat, train and shop in town.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="60" y="100" width="280" height="170" fill="#EDE5D4" stroke="#1B2A22" stroke-width="4"/><g class="p-awn"></g><rect x="90" y="170" width="90" height="100" fill="#13201A"/><rect x="210" y="170" width="100" height="62" fill="#9DB59A" stroke="#1B2A22" stroke-width="4"/><rect class="p-pop" x="120" y="62" width="160" height="34" rx="6" fill="#1B2A22"/><text x="200" y="85" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#E6A53C" class="p-pop">OPEN</text><rect x="0" y="270" width="400" height="30" fill="#D9A877"/></svg>
+          </article>
+        </div>
+        <div class="hz-bar wrap" aria-hidden="true"><span id="hzBar"></span></div>
+      </div>
+    </section>
+
     <!-- ============ PROJECTS ============ -->
     <section class="projects" id="projects" aria-labelledby="projTitle">
       <div class="wrap">
@@ -1087,5 +1150,6 @@
   <script src="script.js"></script>
   <script src="story.js"></script>
   <script src="fx.js"></script>
+  <script src="cine.js"></script>
 </body>
 </html>
