@@ -101,19 +101,13 @@
     walk(cs);
   }
 
-  /* ---------- Scroll progress bar ---------- */
-  const bar = document.createElement("div");
-  bar.className = "sprog"; bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
-
   const G = window.gsap, ST = window.ScrollTrigger;
   if (!G || !ST) { $$(".cs-w").forEach(w => (w.style.opacity = 1)); return; }
   G.registerPlugin(ST);
 
-  G.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .3 } });
 
   /* ---------- Hero: Apple-style push back ---------- */
-  G.to(".hero-copy", { scale: .9, filter: "blur(8px)", ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  G.to(".hero-copy", { scale: .9, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
   /* ---------- Zoom-through ---------- */
   if (map) {
@@ -187,14 +181,12 @@
         tl.fromTo(d, { strokeDasharray: L + " " + L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, .1);
       });
     });
-    G.to(".p-swing", { rotate: 14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: -1, startAt: { rotate: -14 } });
-    G.to(".p-sun", { scale: 1.12, duration: 2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    const loops = [
+      G.to(".p-swing", { rotate: 14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: -1, startAt: { rotate: -14 }, paused: true }),
+      G.to(".p-sun", { scale: 1.12, duration: 2, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true })
+    ];
+    ST.create({ trigger: ".hz", start: "top bottom", end: "bottom top", onToggle: s => loops.forEach(l => (s.isActive ? l.play() : l.pause())) });
   }
-
-  /* ---------- Section headings: blur in (Apple) ---------- */
-  $$(".section-head .section-lede").forEach(el => {
-    G.from(el, { opacity: 0, y: 30, filter: "blur(10px)", duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
-  });
 
   ST.sort();
   ST.refresh();

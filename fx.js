@@ -164,7 +164,10 @@
     const setX = G.quickSetter(track, "x", "px");
     const setSkew = G.quickSetter(track, "skewX", "deg");
     let skew = 0;
+    let mqOn = true;
+    new IntersectionObserver(es => { mqOn = es[0].isIntersecting; }).observe($(".marquee"));
     G.ticker.add((t, dt) => {
+      if (!mqOn) { lastY = scrollY; return; }
       const y = scrollY, v = y - lastY; lastY = y;
       if (v) dir = v > 0 ? -1 : 1;
       boost += (Math.min(Math.abs(v), 80) * .9 - boost) * .1;

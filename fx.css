@@ -61,7 +61,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------- Split words (headings) ---------- */
 .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.wi { display: inline-block; will-change: transform; }
+.wi { display: inline-block; }
 
 /* ---------- Spotlight cards ---------- */
 .spot { position: relative; isolation: isolate; }
