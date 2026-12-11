@@ -202,7 +202,7 @@
       links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["problem", "plan", "parcelwise", "projects", "proof", "donate"].forEach(id => { const s = document.getElementById(id); if (s) sectionIO.observe(s); });
+  ["mission", "problem", "plan", "projects", "proof", "donate"].forEach(id => { const s = document.getElementById(id); if (s) sectionIO.observe(s); });
 
   /* Mobile menu */
   const menuBtn = $("#menuBtn"), navLinks = $("#navLinks");

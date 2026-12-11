@@ -210,7 +210,7 @@
       });
       tl.to(q(".st-tumble-spin"), { rotation: 300, transformOrigin: "50% 50%", duration: 1.7, ease: "none" }, 0);
 
-      /* 2. Parcel Wise scan */
+      /* 2. Lot check scan */
       tl.to(q1(".st-scan"), { opacity: 1, duration: 0.15 }, 2.0)
         .to(q1(".st-scan-move"), { x: LOT_W + 10, duration: 1.2, ease: "power1.inOut" }, 2.0)
         .to(q1(".st-scan"), { opacity: 0, duration: 0.2 }, 3.1)

@@ -106,37 +106,6 @@
     }
   }
 
-  /* ---------- Cursor ---------- */
-  if (fine && !reduce) {
-    const dot = document.createElement("div"); dot.className = "cur-dot";
-    const ring = document.createElement("div"); ring.className = "cur-ring"; ring.innerHTML = "<span></span>";
-    document.body.append(dot, ring);
-    const lbl = ring.firstChild;
-    let mx = -100, my = -100, rx = -100, ry = -100;
-    addEventListener("pointermove", e => {
-      mx = e.clientX; my = e.clientY;
-      root.classList.add("has-cursor");
-      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => root.classList.remove("has-cursor"));
-    addEventListener("pointerdown", () => ring.classList.add("down"));
-    addEventListener("pointerup", () => ring.classList.remove("down"));
-    const loop = () => {
-      rx += (mx - rx) * .18; ry += (my - ry) * .18;
-      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-    document.addEventListener("pointerover", e => {
-      const t = e.target;
-      const labelled = t.closest("#ba") ? "Drag" : t.closest(".step, .concept") ? "View" : "";
-      const hov = !labelled && t.closest("a, button, label, input[type=radio] + label, .cnode");
-      ring.classList.toggle("label", !!labelled);
-      ring.classList.toggle("hover", !!hov);
-      lbl.textContent = labelled;
-    });
-  }
-
   /* ---------- Magnetic buttons ---------- */
   if (fine && !reduce) {
     $$(".btn, .menu-btn, .brand").forEach(b => {
@@ -256,10 +225,10 @@
   /* ---------- Scroll choreography (GSAP) ---------- */
   const scrollFx = () => {
     if (!G || !ST || reduce) return;
-    $$(".split-card, .proof-card, #ba, .pw-ui").forEach(el => el.classList.add("gsap-own"));
+    $$(".split-card, .proof-card, #ba").forEach(el => el.classList.add("gsap-own"));
 
     // headings: words rise
-    $$("main h2:not(#stTitle), .quote-text").forEach(h => {
+    $$("main h2:not(#stTitle), .mv-text").forEach(h => {
       if (h.id === "quoteText") return;
       splitWords(h);
       G.from($$(".wi", h), {
@@ -274,7 +243,7 @@
     if (topo) G.to(topo, { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
     // dark sections open up like a window
-    $$(".problem, .pw, .donate").forEach(sec => {
+    $$(".problem, .donate").forEach(sec => {
       G.fromTo(sec, { clipPath: "inset(0% 5% 0% 5% round 48px)" }, {
         clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
         scrollTrigger: { trigger: sec, start: "top bottom", end: "top 25%", scrub: .6 }
@@ -295,9 +264,6 @@
     // keep / sell cards slide in from opposite sides
     G.from(".split-card.keep", { xPercent: -12, rotate: -3, ease: "none", scrollTrigger: { trigger: ".split", start: "top bottom", end: "top 45%", scrub: .6 } });
     G.from(".split-card.sell", { xPercent: 12, rotate: 3, ease: "none", scrollTrigger: { trigger: ".split", start: "top bottom", end: "top 45%", scrub: .6 } });
-
-    // Parcel Wise window tilts up into place
-    G.fromTo(".pw-ui", { rotateX: 18, y: 60, transformPerspective: 1200 }, { rotateX: 0, y: 0, ease: "none", scrollTrigger: { trigger: ".pw", start: "top 85%", end: "center center", scrub: .6 } });
 
     // before/after grows to full bleed
     G.fromTo("#ba", { scale: .9, borderRadius: 48 }, { scale: 1, borderRadius: 28, ease: "none", scrollTrigger: { trigger: "#ba", start: "top bottom", end: "center center", scrub: .6 } });

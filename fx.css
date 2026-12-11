@@ -63,24 +63,6 @@ html.lenis, html.lenis body { height: auto; }
 .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .wi { display: inline-block; will-change: transform; }
 
-/* ---------- Cursor ---------- */
-.cur-dot, .cur-ring {
-  position: fixed; top: 0; left: 0; z-index: 990; pointer-events: none;
-  border-radius: 50%; mix-blend-mode: difference; opacity: 0; transition: opacity .3s;
-}
-.cur-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: #fff; }
-.cur-ring {
-  width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid #fff;
-  display: grid; place-items: center;
-  transition: opacity .3s, width .35s var(--ease-out), height .35s var(--ease-out), margin .35s var(--ease-out), background-color .35s;
-}
-.cur-ring span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #000; opacity: 0; transition: opacity .2s; }
-.has-cursor .cur-dot, .has-cursor .cur-ring { opacity: 1; }
-.cur-ring.hover { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: #fff; }
-.cur-ring.label { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: #fff; }
-.cur-ring.label span { opacity: 1; }
-.cur-ring.down { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
-
 /* ---------- Spotlight cards ---------- */
 .spot { position: relative; isolation: isolate; }
 .spot::before {
@@ -117,12 +99,9 @@ html.lenis, html.lenis body { height: auto; }
 .scr { font-variant-ligatures: none; }
 
 /* ---------- Mobile / touch ---------- */
-@media (hover: none), (pointer: coarse) {
-  .cur-dot, .cur-ring { display: none; }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .pl, .pl-ui, .cur-dot, .cur-ring { display: none !important; }
+  .pl, .pl-ui { display: none !important; }
   .roll-word .ch { transition: none; }
 }
 
@@ -132,3 +111,35 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Never allow sideways scroll on phones */
 html, body { overflow-x: clip; }
+
+/* ---------- Mission & vision ---------- */
+.mv { padding: var(--section-y) 0; background: var(--sand); position: relative; overflow: hidden; }
+.mv-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; }
+.mv-card { border-radius: var(--r-lg); padding: clamp(28px, 4vw, 52px); position: relative; overflow: hidden; }
+.mv-mission { background: var(--moss); color: var(--cream); }
+.mv-vision { background: var(--ink); color: var(--cream); }
+.mv-card::after {
+  content: ""; position: absolute; width: 320px; height: 320px; right: -110px; top: -110px; border-radius: 50%;
+  border: 1.5px solid rgba(237,229,212,.16); box-shadow: 0 0 0 34px rgba(237,229,212,.04), 0 0 0 70px rgba(237,229,212,.03);
+  transition: transform 1.2s var(--ease-out);
+}
+.mv-card:hover::after { transform: scale(1.12) rotate(20deg); }
+.mv-label { display: inline-flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; color: var(--sun); }
+.mv-mission .mv-label { color: #CFE0C9; }
+.mv-ico { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(237,229,212,.1); }
+.mv-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.mv-ico .fill { fill: currentColor; }
+.mv-text {
+  margin-top: 26px; font-family: var(--font-display); font-weight: 400; letter-spacing: -.015em;
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem); line-height: 1.22; font-variation-settings: "opsz" 72; text-wrap: pretty;
+}
+.mv-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 44px; border-top: 1.5px solid var(--ink); }
+.mv-values li { padding: 24px 24px 8px 0; color: var(--ink-2); display: grid; grid-template-columns: 34px 1fr; gap: 4px 0; align-items: start; }
+.mv-values li + li { padding-left: 24px; border-left: 1px solid rgba(27,42,34,.16); }
+.mv-values .mono { grid-row: span 2; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--clay); color: #fff; font-size: .72rem; margin-top: 2px; }
+.mv-values strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 920px) {
+  .mv-grid, .mv-values { grid-template-columns: 1fr; }
+  .mv-values li, .mv-values li + li { padding: 18px 0; border-left: 0; }
+  .mv-values li + li { border-top: 1px solid rgba(27,42,34,.16); }
+}
