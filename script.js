@@ -1,6 +1,6 @@
 /* Open Acre: interactions & motion */
 (() => {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false /* always animate (site owner choice) */;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const SVGNS = "http://www.w3.org/2000/svg";

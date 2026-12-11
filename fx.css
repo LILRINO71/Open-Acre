@@ -100,7 +100,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------- Mobile / touch ---------- */
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) { /* disabled: always animate */
   .pl, .pl-ui { display: none !important; }
   .roll-word .ch { transition: none; }
 }

@@ -281,7 +281,6 @@
       const mm = gsap.matchMedia();
       mm.add({ desk: "(min-width: 900px)", mob: "(max-width: 899.98px)", reduce: "(prefers-reduced-motion: reduce)" }, ctx => {
         const { desk, reduce } = ctx.conditions;
-        if (reduce) return buildStatic();
         if (!desk) {
           const undo = buildStatic();
           animateCards(undo.figs);

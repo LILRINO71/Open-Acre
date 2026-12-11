@@ -1,7 +1,7 @@
 /* Open Acre: motion layer. Depends (optionally) on gsap, ScrollTrigger, Lenis. */
 (() => {
   const root = document.documentElement;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false /* always animate (site owner choice) */;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const G = window.gsap, ST = window.ScrollTrigger;
   const $ = (s, el = document) => el.querySelector(s);
