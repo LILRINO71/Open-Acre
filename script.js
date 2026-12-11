@@ -180,16 +180,32 @@
   /* ---------- Nav: scrolled state, hide on scroll down, progress ---------- */
   const nav = $("#nav");
   const bar = $("#progressBar");
-  let lastY = 0, ticking = false;
+  let lastY = 0, ticking = false, upAcc = 0, hidden = false, docH = 0, quoteNear = false;
+  const measureH = () => { docH = document.documentElement.scrollHeight - innerHeight; };
+  measureH();
+  addEventListener("resize", measureH);
+  addEventListener("load", measureH);
+  if (window.ResizeObserver) new ResizeObserver(measureH).observe(document.body);
+  setTimeout(() => { if (quote) new IntersectionObserver(es => { quoteNear = es[0].isIntersecting; }, { rootMargin: "200px 0px" }).observe(quote); }, 0);
+  // is a full-screen pinned scene on screen right now?
+  const inScene = () => !!(window.ScrollTrigger && window.ScrollTrigger.getAll().some(t => t.pin && t.isActive));
   const onScroll = () => {
     const y = window.scrollY;
-    const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-    nav.classList.toggle("scrolled", y > 20);
-    const menuOpen = $("#navLinks").classList.contains("open");
-    if (!menuOpen) nav.classList.toggle("hidden", y > lastY && y > 500);
+    const dy = y - lastY;
+    bar.style.transform = `scaleX(${docH > 0 ? Math.min(y / docH, 1) : 0})`;
+    const scrolled = y > 20;
+    if (scrolled !== nav.classList.contains("scrolled")) nav.classList.toggle("scrolled", scrolled);
+    // header: hide going down, come back only after a real scroll up (not tiny jitters), never mid-scene
+    if (dy > 0) upAcc = 0; else upAcc -= dy;
+    let hide = hidden;
+    if (y < 300) hide = false;
+    else if (dy > 2) hide = true;
+    else if (upAcc > 160) hide = inScene();
+    if (y >= 300 && hide === false && hidden === false && inScene()) hide = true;
+    if ($("#navLinks").classList.contains("open")) hide = false;
+    if (hide !== hidden) { hidden = hide; nav.classList.toggle("hidden", hide); }
     lastY = y;
-    quoteScroll();
+    if (quoteNear) quoteScroll();
     ticking = false;
   };
   addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });

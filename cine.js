@@ -104,6 +104,7 @@
   const G = window.gsap, ST = window.ScrollTrigger;
   if (!G || !ST) { $$(".cs-w").forEach(w => (w.style.opacity = 1)); return; }
   G.registerPlugin(ST);
+  ST.config({ ignoreMobileResize: true, limitCallbacks: true });
 
 
   /* ---------- Hero: Apple-style push back ---------- */
