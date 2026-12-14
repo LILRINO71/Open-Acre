@@ -21,18 +21,7 @@
         const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
         requestAnimationFrame(raf);
       }
-      // anchor links glide
-      document.addEventListener("click", e => {
-        const a = e.target.closest('a[href^="#"]');
-        if (!a) return;
-        const id = a.getAttribute("href");
-        if (id.length < 2) { e.preventDefault(); lenis.scrollTo(0); return; }
-        const t = document.querySelector(id);
-        if (!t) return;
-        e.preventDefault();
-        lenis.scrollTo(t, { offset: -70, duration: 1.4 });
-        history.replaceState(null, "", id);
-      });
+      window.openAcreLenis = lenis;   // pages.js moves between pages with it
     } catch (err) { lenis = null; }
   }
 
@@ -123,7 +112,7 @@
   }
 
   /* ---------- Spotlight cards ---------- */
-  $$(".panel, .proof-card, .concept, .split-card, .inv, .pw-ui, .donate-card").forEach(c => {
+  $$(".panel, .proof-card, .concept, .split-card, .inv, .pw-ui, .donate-card, .faq-card").forEach(c => {
     c.classList.add("spot");
     c.addEventListener("pointermove", e => {
       const r = c.getBoundingClientRect();
@@ -223,12 +212,15 @@
   };
 
   /* ---------- Scroll choreography (GSAP) ---------- */
-  const scrollFx = () => {
+  // runs once per page, the first time that page is shown
+  const scrollFx = scope => {
     if (!G || !ST || reduce) return;
-    $$(".split-card, .proof-card, #ba").forEach(el => el.classList.add("gsap-own"));
+    const $$ = (q, el = scope) => [...el.querySelectorAll(q)];
+    const has = q => !!scope.querySelector(q);
+    $$(".split-card, .proof-grid .proof-card, #ba").forEach(el => el.classList.add("gsap-own"));
 
     // headings: words rise
-    $$("main h2:not(#stTitle), .mv-text").forEach(h => {
+    $$("h2:not(#stTitle), h1.page-title, .mv-text").forEach(h => {
       if (h.id === "quoteText") return;
       splitWords(h);
       G.from($$(".wi", h), {
@@ -238,9 +230,11 @@
     });
 
     // hero scroll-out
-    G.to(".hero-copy", { yPercent: -14, opacity: .25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    if (tilt) G.to(tilt, { yPercent: 18, scale: .92, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    if (topo) G.to(topo, { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    if (has(".hero")) {
+      G.to(".hero-copy", { yPercent: -14, opacity: .25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      if (tilt) G.to(tilt, { yPercent: 18, scale: .92, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      if (topo) G.to(topo, { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    }
 
     // dark sections open up like a window
     $$(".problem, .donate").forEach(sec => {
@@ -251,7 +245,7 @@
     });
 
     // quote scales in
-    G.fromTo(".quote blockquote", { scale: .86 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".quote", start: "top bottom", end: "center center", scrub: .6 } });
+    if (has(".quote")) G.fromTo(".quote blockquote", { scale: .86 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".quote", start: "top bottom", end: "center center", scrub: .6 } });
 
     // big numbers drift (parallax)
     $$(".panel .big, .proof-card .big").forEach((b, i) => {
@@ -259,18 +253,21 @@
     });
 
     // plan cycle rotates slightly with scroll
-    G.fromTo(".cycle", { rotate: -12, scale: .92 }, { rotate: 0, scale: 1, ease: "none", scrollTrigger: { trigger: ".plan-grid", start: "top bottom", end: "center center", scrub: .6 } });
+    if (has(".cycle")) G.fromTo(".cycle", { rotate: -12, scale: .92 }, { rotate: 0, scale: 1, ease: "none", scrollTrigger: { trigger: ".plan-grid", start: "top bottom", end: "center center", scrub: .6 } });
 
     // keep / sell cards slide in from opposite sides
-    G.from(".split-card.keep", { xPercent: -12, rotate: -3, ease: "none", scrollTrigger: { trigger: ".split", start: "top bottom", end: "top 45%", scrub: .6 } });
-    G.from(".split-card.sell", { xPercent: 12, rotate: 3, ease: "none", scrollTrigger: { trigger: ".split", start: "top bottom", end: "top 45%", scrub: .6 } });
+    if (has(".split:not(.about-split)")) G.from($$(".split-card.keep"), { xPercent: -12, rotate: -3, ease: "none", scrollTrigger: { trigger: $$(".split")[0], start: "top bottom", end: "top 45%", scrub: .6 } });
+    if (has(".split:not(.about-split)")) G.from($$(".split-card.sell"), { xPercent: 12, rotate: 3, ease: "none", scrollTrigger: { trigger: $$(".split")[0], start: "top bottom", end: "top 45%", scrub: .6 } });
 
     // before/after grows to full bleed
-    G.fromTo("#ba", { scale: .9, borderRadius: 48 }, { scale: 1, borderRadius: 28, ease: "none", scrollTrigger: { trigger: "#ba", start: "top bottom", end: "center center", scrub: .6 } });
+    if (has("#ba")) G.fromTo("#ba", { scale: .9, borderRadius: 48 }, { scale: 1, borderRadius: 28, ease: "none", scrollTrigger: { trigger: "#ba", start: "top bottom", end: "center center", scrub: .6 } });
 
     // proof cards fan in
-    G.from(".proof-card", { y: 80, rotate: (i) => [-4, 0, 4][i] || 0, ease: "none", stagger: .08, scrollTrigger: { trigger: ".proof-grid", start: "top bottom", end: "top 55%", scrub: .6 } });
+    if (has(".proof-grid")) G.from($$(".proof-grid .proof-card"), { y: 80, rotate: (i) => [-4, 0, 4][i] || 0, ease: "none", stagger: .08, scrollTrigger: { trigger: ".proof-grid", start: "top bottom", end: "top 55%", scrub: .6 } });
+  };
 
+  const footerFx = () => {
+    if (!G || !ST || reduce) return;
     // footer wordmark letters
     const wm = $(".wordmark");
     if (wm) {
@@ -286,7 +283,8 @@
     addEventListener("load", () => ST.refresh());
   };
 
-  scrollFx();
+  window.openAcreFx = scrollFx;
+  footerFx();
   runPreloader();
   // safety: never leave the page locked
   setTimeout(() => { startHero(); if (lenis) lenis.start(); }, 5000);

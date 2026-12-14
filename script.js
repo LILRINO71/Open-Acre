@@ -160,7 +160,7 @@
   /* ---------- Reveal on scroll ---------- */
   document.documentElement.classList.remove("no-js");
   // stagger siblings in grids
-  $$(".panels, .proof-grid, .inv-grid, .concepts, .split").forEach(group => {
+  $$(".panels, .proof-grid, .inv-grid, .concepts, .split, .appeals, .faq-grid").forEach(group => {
     $$("[data-reveal]", group).forEach((el, i) => el.style.setProperty("--rd", i * 110 + "ms"));
   });
   const io = new IntersectionObserver(entries => {
@@ -194,15 +194,8 @@
   };
   addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
 
-  /* Active section link */
+  /* Page links (pages.js marks the current one) */
   const links = $$(".nav-links a");
-  const sectionIO = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  ["mission", "problem", "plan", "projects", "proof", "donate"].forEach(id => { const s = document.getElementById(id); if (s) sectionIO.observe(s); });
 
   /* Mobile menu */
   const menuBtn = $("#menuBtn"), navLinks = $("#navLinks");
@@ -324,7 +317,9 @@
   if (form) {
     const custom = $("#custom"), sqftEl = $("#impactSqft"), perEl = $("#impactPer"), amtEl = $("#donateAmt"), impact = $(".impact");
     const PRICE_PER_ACRE = 50000, SQFT_PER_ACRE = 43560;
-    let shown = 87;
+    // only $70 of each $100 goes to land
+    const LAND_SHARE = 0.7;
+    let shown = 61;
     const getAmt = () => {
       const c = parseFloat(custom.value);
       if (c > 0) return c;
@@ -334,7 +329,7 @@
     const update = () => {
       const amt = getAmt();
       const monthly = form.querySelector('input[name="freq"]:checked').value === "month";
-      const sqft = Math.round((amt / PRICE_PER_ACRE) * SQFT_PER_ACRE * (monthly ? 12 : 1));
+      const sqft = Math.round((amt * LAND_SHARE / PRICE_PER_ACRE) * SQFT_PER_ACRE * (monthly ? 12 : 1));
       amtEl.textContent = "$" + amt.toLocaleString("en-US") + (monthly ? "/mo" : "");
       perEl.textContent = monthly ? "every year" : "";
       const from = shown, to = sqft, t0 = performance.now();
@@ -358,7 +353,8 @@
     form.addEventListener("submit", e => {
       e.preventDefault();
       if (getAmt() <= 0) { custom.focus(); toast("Pick an amount first."); return; }
-      $("#thanksSqft").textContent = sqftEl.textContent;
+      $("#thanksSqft").textContent = shown.toLocaleString("en-US");
+      $("#thanksPer").textContent = perEl.textContent ? " " + perEl.textContent : "";
       const dlg = $("#thanks");
       if (dlg.showModal) dlg.showModal(); else alert("Thank you! This is a student project, so no money was collected.");
     });
@@ -375,10 +371,6 @@
   }
   const shareBtn = $("#shareBtn");
   if (shareBtn) shareBtn.addEventListener("click", async () => {
-    const data = { title: "Open Acre", text: "Turning Menifee's empty land into places to play.", url: location.href };
-    if (navigator.share) {
-      try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; }
-    }
     try { await navigator.clipboard.writeText(location.href); toast("Link copied to clipboard"); }
     catch { toast("Copy the address bar link to share"); }
   });

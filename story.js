@@ -307,6 +307,6 @@
     }
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  // pages.js calls this the first time the Plan & Proof page is shown
+  window.openAcreStory = init;
 })();
