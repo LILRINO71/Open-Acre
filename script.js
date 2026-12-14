@@ -1,6 +1,6 @@
 /* Open Acre: interactions & motion */
 (() => {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false /* always animate (site owner choice) */;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const SVGNS = "http://www.w3.org/2000/svg";
@@ -177,24 +177,27 @@
   // counters not inside a reveal container
   counters.filter(el => !el.closest("[data-reveal]")).forEach(el => io.observe(el));
 
-  /* ---------- Nav: scrolled state, hide on scroll down, progress ---------- */
+  /* ---------- Nav: scrolled state, progress ---------- */
   const nav = $("#nav");
   const bar = $("#progressBar");
-  let lastY = 0, ticking = false;
+  let ticking = false, docH = 0, quoteNear = false;
+  const measureH = () => { docH = document.documentElement.scrollHeight - innerHeight; };
+  measureH();
+  addEventListener("resize", measureH);
+  addEventListener("load", measureH);
+  if (window.ResizeObserver) new ResizeObserver(measureH).observe(document.body);
+  setTimeout(() => { if (quote) new IntersectionObserver(es => { quoteNear = es[0].isIntersecting; }, { rootMargin: "200px 0px" }).observe(quote); }, 0);
   const onScroll = () => {
     const y = window.scrollY;
-    const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-    nav.classList.toggle("scrolled", y > 20);
-    const menuOpen = $("#navLinks").classList.contains("open");
-    if (!menuOpen) nav.classList.toggle("hidden", y > lastY && y > 500);
-    lastY = y;
-    quoteScroll();
+    bar.style.transform = `scaleX(${docH > 0 ? Math.min(y / docH, 1) : 0})`;
+    const scrolled = y > 20;
+    if (scrolled !== nav.classList.contains("scrolled")) nav.classList.toggle("scrolled", scrolled);
+    if (quoteNear) quoteScroll();
     ticking = false;
   };
   addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
 
-  /* Page links (pages.js marks the current one) */
+  /* Section links (pages.js marks the current one) */
   const links = $$(".nav-links a");
 
   /* Mobile menu */
@@ -204,7 +207,6 @@
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.style.overflow = open ? "hidden" : "";
-    if (open) nav.classList.remove("hidden");
   };
   menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
   links.forEach(a => a.addEventListener("click", () => setMenu(false)));

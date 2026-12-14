@@ -1,7 +1,7 @@
 /* Open Acre: motion layer. Depends (optionally) on gsap, ScrollTrigger, Lenis. */
 (() => {
   const root = document.documentElement;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false /* always animate (site owner choice) */;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const G = window.gsap, ST = window.ScrollTrigger;
   const $ = (s, el = document) => el.querySelector(s);
@@ -21,7 +21,7 @@
         const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
         requestAnimationFrame(raf);
       }
-      window.openAcreLenis = lenis;   // pages.js moves between pages with it
+      window.openAcreLenis = lenis;   // pages.js glides to sections with it
     } catch (err) { lenis = null; }
   }
 
@@ -153,7 +153,10 @@
     const setX = G.quickSetter(track, "x", "px");
     const setSkew = G.quickSetter(track, "skewX", "deg");
     let skew = 0;
+    let mqOn = true;
+    new IntersectionObserver(es => { mqOn = es[0].isIntersecting; }).observe($(".marquee"));
     G.ticker.add((t, dt) => {
+      if (!mqOn) { lastY = scrollY; return; }
       const y = scrollY, v = y - lastY; lastY = y;
       if (v) dir = v > 0 ? -1 : 1;
       boost += (Math.min(Math.abs(v), 80) * .9 - boost) * .1;
@@ -212,15 +215,12 @@
   };
 
   /* ---------- Scroll choreography (GSAP) ---------- */
-  // runs once per page, the first time that page is shown
-  const scrollFx = scope => {
+  const scrollFx = () => {
     if (!G || !ST || reduce) return;
-    const $$ = (q, el = scope) => [...el.querySelectorAll(q)];
-    const has = q => !!scope.querySelector(q);
-    $$(".split-card, .proof-grid .proof-card, #ba").forEach(el => el.classList.add("gsap-own"));
+    $$("#plan .split-card, .proof-grid .proof-card, #ba").forEach(el => el.classList.add("gsap-own"));
 
     // headings: words rise
-    $$("h2:not(#stTitle), h1.page-title, .mv-text").forEach(h => {
+    $$("main h2:not(#stTitle), .mv-text").forEach(h => {
       if (h.id === "quoteText") return;
       splitWords(h);
       G.from($$(".wi", h), {
@@ -230,11 +230,9 @@
     });
 
     // hero scroll-out
-    if (has(".hero")) {
-      G.to(".hero-copy", { yPercent: -14, opacity: .25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-      if (tilt) G.to(tilt, { yPercent: 18, scale: .92, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-      if (topo) G.to(topo, { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    }
+    G.to(".hero-copy", { yPercent: -14, opacity: .25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    if (tilt) G.to(tilt, { yPercent: 18, scale: .92, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    if (topo) G.to(topo, { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
     // dark sections open up like a window
     $$(".problem, .donate").forEach(sec => {
@@ -245,29 +243,26 @@
     });
 
     // quote scales in
-    if (has(".quote")) G.fromTo(".quote blockquote", { scale: .86 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".quote", start: "top bottom", end: "center center", scrub: .6 } });
+    G.fromTo(".quote blockquote", { scale: .86 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".quote", start: "top bottom", end: "center center", scrub: .6 } });
 
     // big numbers drift (parallax)
     $$(".panel .big, .proof-card .big").forEach((b, i) => {
-      G.fromTo(b, { y: 30 }, { y: -10, ease: "none", scrollTrigger: { trigger: b, start: "top bottom", end: "bottom top", scrub: .8 } });
+      G.fromTo(b, { y: 10 }, { y: -10, ease: "none", scrollTrigger: { trigger: b, start: "top bottom", end: "bottom top", scrub: .8 } });
     });
 
     // plan cycle rotates slightly with scroll
-    if (has(".cycle")) G.fromTo(".cycle", { rotate: -12, scale: .92 }, { rotate: 0, scale: 1, ease: "none", scrollTrigger: { trigger: ".plan-grid", start: "top bottom", end: "center center", scrub: .6 } });
+    G.fromTo(".cycle", { rotate: -12, scale: .92 }, { rotate: 0, scale: 1, ease: "none", scrollTrigger: { trigger: ".plan-grid", start: "top bottom", end: "center center", scrub: .6 } });
 
     // keep / sell cards slide in from opposite sides
-    if (has(".split:not(.about-split)")) G.from($$(".split-card.keep"), { xPercent: -12, rotate: -3, ease: "none", scrollTrigger: { trigger: $$(".split")[0], start: "top bottom", end: "top 45%", scrub: .6 } });
-    if (has(".split:not(.about-split)")) G.from($$(".split-card.sell"), { xPercent: 12, rotate: 3, ease: "none", scrollTrigger: { trigger: $$(".split")[0], start: "top bottom", end: "top 45%", scrub: .6 } });
+    G.from("#plan .split-card.keep", { xPercent: -12, rotate: -3, ease: "none", scrollTrigger: { trigger: "#plan .split", start: "top bottom", end: "top 45%", scrub: .6 } });
+    G.from("#plan .split-card.sell", { xPercent: 12, rotate: 3, ease: "none", scrollTrigger: { trigger: "#plan .split", start: "top bottom", end: "top 45%", scrub: .6 } });
 
     // before/after grows to full bleed
-    if (has("#ba")) G.fromTo("#ba", { scale: .9, borderRadius: 48 }, { scale: 1, borderRadius: 28, ease: "none", scrollTrigger: { trigger: "#ba", start: "top bottom", end: "center center", scrub: .6 } });
+    G.fromTo("#ba", { scale: .9, borderRadius: 48 }, { scale: 1, borderRadius: 28, ease: "none", scrollTrigger: { trigger: "#ba", start: "top bottom", end: "center center", scrub: .6 } });
 
     // proof cards fan in
-    if (has(".proof-grid")) G.from($$(".proof-grid .proof-card"), { y: 80, rotate: (i) => [-4, 0, 4][i] || 0, ease: "none", stagger: .08, scrollTrigger: { trigger: ".proof-grid", start: "top bottom", end: "top 55%", scrub: .6 } });
-  };
+    G.from(".proof-grid .proof-card", { y: 80, rotate: (i) => [-4, 0, 4][i] || 0, ease: "none", stagger: .08, scrollTrigger: { trigger: ".proof-grid", start: "top bottom", end: "top 55%", scrub: .6 } });
 
-  const footerFx = () => {
-    if (!G || !ST || reduce) return;
     // footer wordmark letters
     const wm = $(".wordmark");
     if (wm) {
@@ -283,8 +278,7 @@
     addEventListener("load", () => ST.refresh());
   };
 
-  window.openAcreFx = scrollFx;
-  footerFx();
+  scrollFx();
   runPreloader();
   // safety: never leave the page locked
   setTimeout(() => { startHero(); if (lenis) lenis.start(); }, 5000);

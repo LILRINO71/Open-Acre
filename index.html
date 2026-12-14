@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open Acre | Turning Menifee's empty land into places to play</title>
-  <meta name="claude:search" content="A five-page website for a fictional nonprofit land fund in Menifee, California: Home, Mission and Vision, About Us, Plan and Proof, and Get Involved. Visitors see cited stats on vacant land and parks, a revolving-fund diagram, a before-and-after lot slider, answers for skeptical donors, how to speak at a council meeting, and a mock donation estimator. Styled like a warm desert poster with topographic lines and a serif headline. Similar to a community land trust or land bank site.">
+  <meta name="claude:search" content="A one-page website for a fictional nonprofit land fund in Menifee, California, in five sections: Home, Mission and Vision, About Us, Our Plan, and Get Involved. Visitors see cited stats on vacant land and parks, a revolving-fund diagram, a before-and-after lot slider, answers for skeptical donors, how to speak at a council meeting, and a mock donation estimator. Styled like a warm desert poster with topographic lines and a serif headline. Similar to a community land trust or land bank site.">
   <meta name="description" content="Open Acre is a (fictional) community land fund for Menifee, California. We buy vacant land, keep the best of it as parks, and sell the rest at near cost to local businesses. Every sale helps fund the next lot.">
   <meta name="theme-color" content="#F3EBDC">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='9' fill='%23F3EBDC' stroke='%231B2A22' stroke-width='2.5'/%3E%3Crect x='20' y='20' width='17' height='17' rx='0' fill='%232E5B45'/%3E%3Ccircle cx='13' cy='13' r='5' fill='%23C4532E'/%3E%3C/svg%3E">
@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="story.css">
   <link rel="stylesheet" href="fx.css">
+  <link rel="stylesheet" href="cine.css">
   <link rel="stylesheet" href="pages.css">
-  <script>document.documentElement.classList.add("js-pages")</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +25,7 @@
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="nav-inner wrap">
-      <a href="#home" class="brand" aria-label="Open Acre, home page">
+      <a href="#home" class="brand" aria-label="Open Acre, back to top">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
           <rect x="3" y="3" width="34" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
           <rect class="bm-fill" x="20" y="20" width="17" height="17" fill="#2E5B45"/>
@@ -38,7 +38,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#mission-vision">Mission &amp; Vision</a></li>
           <li><a href="#about-us">About Us</a></li>
-          <li><a href="#plan-proof">Plan &amp; Proof</a></li>
+          <li><a href="#our-plan">Our Plan</a></li>
           <li><a href="#get-involved">Get Involved</a></li>
           <li class="nav-donate-mobile"><a href="#donate">Donate</a></li>
         </ul>
@@ -52,8 +52,8 @@
 
   <main id="main" tabindex="-1">
 
-    <!-- ######## PAGE 1 OF 5: Home ######## -->
-    <div class="page is-current" id="home">
+    <!-- ######## 1 of 5: Home ######## -->
+    <div class="page" id="home">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="heroTitle">
       <svg class="topo" id="topo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -75,7 +75,7 @@
               Fund a lot
               <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="#plan-proof" class="btn btn-ghost">See how it works</a>
+            <a href="#our-plan" class="btn btn-ghost">See how it works</a>
           </div>
           <dl class="hero-stats hero-fade" style="--d:1000ms">
             <div><dt>Residents (2026)</dt><dd>117,847<sup><a href="#src-2">2</a></sup></dd></div>
@@ -132,6 +132,31 @@
         </ul>
       </div>
     </div>
+
+    <!-- ============ CINEMATIC ZOOM ============ -->
+    <section class="cz" id="zoom" aria-labelledby="czTitle">
+      <div class="cz-stage">
+        <h2 class="cz-title" id="czTitle"><span>Look closer</span> <em>at Menifee.</em></h2>
+        <div class="cz-frame">
+          <svg class="cz-map" id="czMap" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="cz-shade" aria-hidden="true"></div>
+          <div class="cz-hud mono" aria-hidden="true"><span>33.6971° N · 117.1853° W</span><span class="cz-alt">ALT <b id="czAlt">1,200</b> FT</span></div>
+          <div class="cz-caps">
+            <p class="cz-cap"><span class="mono">01</span>From up here, it looks like nothing.</p>
+            <p class="cz-cap"><span class="mono">02</span>Up close, it's one acre of <em>empty dirt.</em></p>
+            <p class="cz-cap"><span class="mono">03</span>To us, it's a <em>future park.</em></p>
+            <p class="cz-cap"><span class="mono">04</span>And every sale <em>helps buy the next one.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATEMENT ============ -->
+    <section class="cs dark" aria-label="Why it matters">
+      <div class="cs-stage wrap">
+        <p class="cs-text" id="csText">Since 2010, Menifee has added more than <span class="hl">40,000 people.</span> The parks did not keep up. Kids ride to Winchester to play ball. Families drive out of town to eat. In the city's 2010 land count, <span class="hl">38% of Menifee</span> was empty. <span class="hl2">What's left is our chance.</span></p>
+      </div>
+    </section>
 
     <!-- ============ PROBLEM ============ -->
     <section class="problem dark" id="problem" aria-labelledby="problemTitle">
@@ -224,19 +249,16 @@
       </div>
     </section>
 
-    <nav class="pager" aria-label="Previous and next page">
-      <div class="wrap pager-inner"><span></span><span class="mono pager-n">Page 1 of 5</span><a class="btn btn-clay" href="#mission-vision">Next: Mission &amp; Vision <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    </nav>
     </div>
 
-    <!-- ######## PAGE 2 OF 5: Mission &amp; Vision ######## -->
+    <!-- ######## 2 of 5: Mission &amp; Vision ######## -->
     <div class="page" id="mission-vision">
     <!-- ============ MISSION & VISION ============ -->
     <section class="mv" id="mission" aria-labelledby="mvTitle">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Page 2 of 5</p>
-          <h1 class="page-title" id="mvTitle">Our Mission and <em>our Vision.</em></h1>
+          <p class="eyebrow page-no">Page 2 of 5</p>
+          <h2 class="page-title" id="mvTitle">Our Mission and <em>our Vision.</em></h2>
         </div>
         <div class="mv-grid">
           <article class="mv-card mv-mission" data-reveal>
@@ -253,6 +275,43 @@
           <li data-reveal><span class="mono">B</span><strong>Local first.</strong> Menifee-owned businesses get first offer on every lot we sell.</li>
           <li data-reveal><span class="mono">C</span><strong>Open books.</strong> We show where every dollar is meant to go.</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ HORIZONTAL GALLERY ============ -->
+    <section class="hz" id="become" aria-labelledby="hzTitle">
+      <div class="hz-pin">
+        <div class="hz-head wrap">
+          <p class="eyebrow mono">One lot, six futures</p>
+          <h2 id="hzTitle" class="hz-title">What one empty lot <em>can become.</em></h2>
+        </div>
+        <div class="hz-track" id="hzTrack">
+          <article class="hz-card c-moss">
+            <div class="hz-copy"><span class="mono hz-n">01 / 06</span><h3>Park</h3><p>Shade trees, grass and benches within walking distance of home.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><circle class="p-sun" cx="320" cy="70" r="34" fill="#E6A53C"/><path d="M0 220 Q100 180 200 205 T400 195 V300 H0Z" fill="#3E7459"/><path d="M0 245 Q120 215 240 238 T400 230 V300 H0Z" fill="#9DB59A"/><g class="p-pop"><rect x="78" y="168" width="8" height="50" fill="#5b3b23"/><circle cx="82" cy="150" r="34" fill="#6FA37A"/></g><g class="p-pop"><rect x="168" y="182" width="7" height="40" fill="#5b3b23"/><circle cx="171" cy="166" r="26" fill="#9DB59A"/></g><g class="p-pop"><rect x="300" y="176" width="8" height="46" fill="#5b3b23"/><circle cx="304" cy="156" r="32" fill="#6FA37A"/></g><g class="p-pop"><rect x="214" y="236" width="56" height="7" rx="3" fill="#C4532E"/><rect x="218" y="243" width="5" height="14" fill="#A3401F"/><rect x="261" y="243" width="5" height="14" fill="#A3401F"/></g></svg>
+          </article>
+          <article class="hz-card c-clay">
+            <div class="hz-copy"><span class="mono hz-n">02 / 06</span><h3>Ballfield</h3><p>Fields for youth leagues, so kids can play in their own city.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M200 40 A170 170 0 0 1 370 210 L200 290 L30 210 A170 170 0 0 1 200 40Z" fill="#3E7459"/><path d="M200 120 L280 200 L200 280 L120 200Z" fill="#D9A877"/><path d="M200 150 L250 200 L200 250 L150 200Z" fill="#3E7459"/><g class="p-pop" fill="#F3EBDC"><rect x="273" y="193" width="14" height="14" transform="rotate(45 280 200)"/><rect x="193" y="113" width="14" height="14" transform="rotate(45 200 120)"/><rect x="113" y="193" width="14" height="14" transform="rotate(45 120 200)"/><path d="M193 273h14l-7 9z"/></g><circle class="p-pop" cx="200" cy="200" r="9" fill="#D9A877"/><path class="p-draw" d="M200 280 L200 60" stroke="#F3EBDC" stroke-width="2" stroke-dasharray="6 8" fill="none"/></svg>
+          </article>
+          <article class="hz-card c-night">
+            <div class="hz-copy"><span class="mono hz-n">03 / 06</span><h3>Trail</h3><p>Walking and biking paths that connect neighborhoods to each other.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M0 170 L80 90 L150 150 L230 60 L330 160 L400 110 V300 H0Z" fill="#2E5B45"/><path d="M0 210 Q120 170 220 205 T400 195 V300 H0Z" fill="#3E7459"/><path class="p-draw" d="M40 300 C120 250 60 230 170 220 S300 200 260 160 S330 120 360 110" stroke="#E6A53C" stroke-width="7" stroke-linecap="round" fill="none"/><circle class="p-sun" cx="80" cy="60" r="22" fill="#EDE5D4"/><g class="p-pop"><circle cx="262" cy="148" r="7" fill="#C4532E"/><rect x="258" y="155" width="8" height="16" rx="3" fill="#C4532E"/></g></svg>
+          </article>
+          <article class="hz-card c-sun">
+            <div class="hz-copy"><span class="mono hz-n">04 / 06</span><h3>Playground</h3><p>Swings, slides and splash pads, built where kids actually live.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="0" y="240" width="400" height="60" fill="#D9A877"/><g class="p-pop"><path d="M60 240 L100 110 L140 240" stroke="#1B2A22" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M100 110 L230 110" stroke="#1B2A22" stroke-width="8"/><path d="M200 110 L240 240" stroke="#1B2A22" stroke-width="8"/></g><g class="p-swing"><path d="M150 110 V190 M180 110 V190" stroke="#1B2A22" stroke-width="3"/><rect x="144" y="188" width="42" height="9" rx="4" fill="#C4532E"/></g><g class="p-pop"><rect x="270" y="120" width="60" height="120" fill="#2E5B45"/><path d="M330 130 Q380 180 390 240" stroke="#C4532E" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M260 120 L300 84 L340 120Z" fill="#C4532E"/></g></svg>
+          </article>
+          <article class="hz-card c-sage">
+            <div class="hz-copy"><span class="mono hz-n">05 / 06</span><h3>Garden</h3><p>Community plots where neighbors grow food and meet each other.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="0" y="150" width="400" height="150" fill="#8a6a4a"/><g fill="#5b3b23"><rect x="30" y="170" width="340" height="26" rx="6"/><rect x="30" y="215" width="340" height="26" rx="6"/><rect x="30" y="260" width="340" height="26" rx="6"/></g><g class="p-sprouts" fill="#2E5B45"></g><circle class="p-sun" cx="330" cy="70" r="30" fill="#E6A53C"/></svg>
+          </article>
+          <article class="hz-card c-cream">
+            <div class="hz-copy"><span class="mono hz-n">06 / 06</span><h3>Local shop</h3><p>Lots we sell at near cost become places to eat, train and shop in town.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="60" y="100" width="280" height="170" fill="#EDE5D4" stroke="#1B2A22" stroke-width="4"/><g class="p-awn"></g><rect x="90" y="170" width="90" height="100" fill="#13201A"/><rect x="210" y="170" width="100" height="62" fill="#9DB59A" stroke="#1B2A22" stroke-width="4"/><rect class="p-pop" x="120" y="62" width="160" height="34" rx="6" fill="#1B2A22"/><text x="200" y="85" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#E6A53C" class="p-pop">OPEN</text><rect x="0" y="270" width="400" height="30" fill="#D9A877"/></svg>
+          </article>
+        </div>
+        <div class="hz-bar wrap" aria-hidden="true"><span id="hzBar"></span></div>
       </div>
     </section>
 
@@ -420,19 +479,16 @@
       </div>
     </section>
 
-    <nav class="pager" aria-label="Previous and next page">
-      <div class="wrap pager-inner"><a class="pager-prev" href="#home">&larr; Home</a><span class="mono pager-n">Page 2 of 5</span><a class="btn btn-clay" href="#about-us">Next: About Us <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    </nav>
     </div>
 
-    <!-- ######## PAGE 3 OF 5: About Us ######## -->
+    <!-- ######## 3 of 5: About Us ######## -->
     <div class="page" id="about-us">
     <!-- ============ ABOUT US ============ -->
     <section class="about" id="about" aria-labelledby="aboutTitle">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Page 3 of 5</p>
-          <h1 class="page-title" id="aboutTitle">About Us: <em>one city, one job.</em></h1>
+          <p class="eyebrow page-no">Page 3 of 5</p>
+          <h2 class="page-title" id="aboutTitle">About Us: <em>one city, one job.</em></h2>
           <p class="section-lede">Open Acre is a community land fund for Menifee, California. Our job is to turn empty lots into parks and local places while the lots are still empty.</p>
         </div>
         <div class="split about-split">
@@ -477,19 +533,16 @@
       </div>
     </section>
 
-    <nav class="pager" aria-label="Previous and next page">
-      <div class="wrap pager-inner"><a class="pager-prev" href="#mission-vision">&larr; Mission &amp; Vision</a><span class="mono pager-n">Page 3 of 5</span><a class="btn btn-clay" href="#plan-proof">Next: Plan &amp; Proof <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    </nav>
     </div>
 
-    <!-- ######## PAGE 4 OF 5: Plan &amp; Proof ######## -->
-    <div class="page" id="plan-proof">
+    <!-- ######## 4 of 5: Our Plan ######## -->
+    <div class="page" id="our-plan">
     <!-- ============ PAGE 4 HEAD ============ -->
     <section class="page-head" aria-labelledby="ppTitle">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Page 4 of 5</p>
-          <h1 class="page-title" id="ppTitle">Our Plan and <em>our Proof.</em></h1>
+          <p class="eyebrow page-no">Page 4 of 5</p>
+          <h2 class="page-title" id="ppTitle">Our Plan and <em>our Proof.</em></h2>
           <p class="section-lede">Follow one lot from start to finish. Then see how the fund works, who has done this before, and how we answer the hard questions.</p>
         </div>
       </div>
@@ -571,11 +624,11 @@
   <g class="st-backdrop" aria-hidden="true">
     <ellipse cx="330" cy="268" rx="360" ry="230" fill="url(#st-halo)"/>
     <g mask="url(#st-fade)"><path transform="matrix(1 .5 -1 .5 290 144)" d="M-160 -140V360M-140 -140V360M-120 -140V360M-100 -140V360M-80 -140V360M-60 -140V360M-40 -140V360M-20 -140V360M0 -140V360M20 -140V360M40 -140V360M60 -140V360M80 -140V360M100 -140V360M120 -140V360M140 -140V360M160 -140V360M180 -140V360M200 -140V360M220 -140V360M240 -140V360M260 -140V360M280 -140V360M300 -140V360M320 -140V360M340 -140V360M360 -140V360M380 -140V360M400 -140V360M420 -140V360M440 -140V360M460 -140V360M480 -140V360M-160 -140H480M-160 -120H480M-160 -100H480M-160 -80H480M-160 -60H480M-160 -40H480M-160 -20H480M-160 0H480M-160 20H480M-160 40H480M-160 60H480M-160 80H480M-160 100H480M-160 120H480M-160 140H480M-160 160H480M-160 180H480M-160 200H480M-160 220H480M-160 240H480M-160 260H480M-160 280H480M-160 300H480M-160 320H480M-160 340H480M-160 360H480" fill="none" stroke="#EDE5D4" stroke-opacity=".07" stroke-width=".8"/></g>
-    <polygon points="298,162 598,312 378,422 78,272" fill="#050B08" opacity=".7" filter="url(#st-blur)"/>
+    <polygon points="298,162 598,312 378,422 78,272" fill="#050B08" opacity=".32"/>
   </g>
   <g class="st-next">
     <ellipse class="st-next-glow" cx="488" cy="432" rx="120" ry="60" fill="url(#st-sunglow)" opacity=".5"/>
-    <polygon points="490,409 580,454 498,495 408,450" fill="#050B08" opacity=".6" filter="url(#st-blur)"/>
+    <polygon points="490,409 580,454 498,495 408,450" fill="#050B08" opacity=".28"/>
     <g class="st-next-slab"><polygon points="402,424 492,469 492,483 402,438" fill="url(#st-faceL)"/><polygon points="402,424 492,469 492,474 402,429" fill="#7C5B3E" opacity=".55"/><polygon points="574,428 492,469 492,483 574,442" fill="url(#st-faceR)"/><polygon points="574,428 492,469 492,474 574,433" fill="#9A7652" opacity=".55"/></g>
     <g transform="matrix(1 .5 -1 .5 290 118)">
       <rect x="362" y="168" width="90" height="82" fill="url(#st-dirt)"/>
@@ -686,7 +739,7 @@
     </g>
     <polygon class="st-plaza" points="250,318 370,378 590,268 590,272 370,382 250,322" fill="#E4D8BE"/>
     <g class="st-dry"><g><ellipse cx="380.8" cy="286.5" rx="9.6" ry="3.2" fill="url(#st-tshadow)"/><path d="M384 285l-3.7 -1.7M384 285l-3.6 -3.7M384 285l-2.6 -6.6M384 285l0 -8M384 285l2.6 -6.6M384 285l3.6 -3.7M384 285l3.7 -1.7" stroke="#A88454" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M384 285l-3.7 -1.7M384 285l-3.6 -3.7M384 285l-2.6 -6.6M384 285l0 -8M384 285l2.6 -6.6M384 285l3.6 -3.7M384 285l3.7 -1.7" transform="translate(1.5 .5) scale(1)" stroke="#CBAA74" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g><ellipse cx="539.6" cy="275.5" rx="7.2" ry="2.4" fill="url(#st-tshadow)"/><path d="M542 274l-2.7 -1.3M542 274l-2.7 -2.8M542 274l-2 -4.9M542 274l0 -6M542 274l2 -4.9M542 274l2.7 -2.8M542 274l2.7 -1.3" stroke="#A88454" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M542 274l-2.7 -1.3M542 274l-2.7 -2.8M542 274l-2 -4.9M542 274l0 -6M542 274l2 -4.9M542 274l2.7 -2.8M542 274l2.7 -1.3" transform="translate(1.5 .5) scale(1)" stroke="#CBAA74" stroke-width=".7" stroke-linecap="round" fill="none"/></g><g><ellipse cx="361.2" cy="352.5" rx="8.4" ry="2.8" fill="url(#st-tshadow)"/><path d="M364 351l-3.2 -1.5M364 351l-3.1 -3.3M364 351l-2.3 -5.8M364 351l0 -7M364 351l2.3 -5.8M364 351l3.1 -3.3M364 351l3.2 -1.5" stroke="#A88454" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M364 351l-3.2 -1.5M364 351l-3.1 -3.3M364 351l-2.3 -5.8M364 351l0 -7M364 351l2.3 -5.8M364 351l3.1 -3.3M364 351l3.2 -1.5" transform="translate(1.5 .5) scale(1)" stroke="#CBAA74" stroke-width=".7" stroke-linecap="round" fill="none"/></g></g>
-    <g class="st-shopwrap"><g transform="matrix(1 .5 -1 .5 290 118)"><rect class="st-shopshadow" x="198" y="70" width="74" height="18" fill="#1B2A22" opacity=".28" filter="url(#st-soft)"/></g><g clip-path="url(#st-clip0)"><g class="st-shop"><g transform="matrix(1 .5 0 1 420 253)"><rect x="0" y="-40" width="70" height="40" fill="#CDBC9B"/><rect x="0" y="-40" width="70" height="3" fill="#B7A582"/><rect x="10" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="10" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="28" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="28" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="46" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="46" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/></g><g transform="matrix(1 -.5 0 1 490 288)">
+    <g class="st-shopwrap"><g transform="matrix(1 .5 -1 .5 290 118)"><rect class="st-shopshadow" x="198" y="70" width="74" height="18" fill="#1B2A22" opacity=".28"/></g><g clip-path="url(#st-clip0)"><g class="st-shop"><g transform="matrix(1 .5 0 1 420 253)"><rect x="0" y="-40" width="70" height="40" fill="#CDBC9B"/><rect x="0" y="-40" width="70" height="3" fill="#B7A582"/><rect x="10" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="10" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="28" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="28" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="46" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="46" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/></g><g transform="matrix(1 -.5 0 1 490 288)">
     <rect x="0" y="-40" width="56" height="40" fill="#F1E7D3"/>
     <rect x="0" y="-40" width="56" height="3" fill="#FFF8EA"/>
     <rect x="0" y="-3" width="56" height="3" fill="#C9B898"/>
@@ -695,7 +748,7 @@
     <rect x="42" y="-19" width="9" height="19" fill="#2E5B45"/><rect x="43.5" y="-17" width="6" height="8" fill="url(#st-glass)" opacity=".9"/>
     <rect x="6" y="-34" width="44" height="9" rx="1.5" fill="#1B2A22"/>
     <text x="28" y="-27.2" text-anchor="middle" class="st-shoptxt" fill="#E6A53C">CAFE</text></g><g transform="matrix(1 .5 -1 .5 290 78)"><rect x="200" y="14" width="70" height="56" fill="#E7DABF"/><rect x="203" y="17" width="64" height="50" fill="#D3C3A2"/>
-      <g fill="#2C4250" stroke="#7D97A3" stroke-width=".5"><rect x="210" y="24" width="14" height="34"/><rect x="227" y="24" width="14" height="34"/><rect x="244" y="24" width="14" height="34"/></g></g><g class="st-awn"><polygon points="493,262.5 499.3,259.4 509.3,271.4 503,274.5" fill="#C4532E"/><polygon points="503,274.5 509.3,271.4 509.3,274.9 503,278" fill="#A3401F"/><polygon points="499.3,259.4 505.5,256.3 515.5,268.3 509.3,271.4" fill="#F1E3CB"/><polygon points="509.3,271.4 515.5,268.3 515.5,271.8 509.3,274.9" fill="#D9C6A6"/><polygon points="505.5,256.3 511.8,253.1 521.8,265.1 515.5,268.3" fill="#C4532E"/><polygon points="515.5,268.3 521.8,265.1 521.8,268.6 515.5,271.8" fill="#A3401F"/><polygon points="511.8,253.1 518,250 528,262 521.8,265.1" fill="#F1E3CB"/><polygon points="521.8,265.1 528,262 528,265.5 521.8,268.6" fill="#D9C6A6"/><polygon points="518,250 524.3,246.9 534.3,258.9 528,262" fill="#C4532E"/><polygon points="528,262 534.3,258.9 534.3,262.4 528,265.5" fill="#A3401F"/><polygon points="524.3,246.9 530.5,243.8 540.5,255.8 534.3,258.9" fill="#F1E3CB"/><polygon points="534.3,258.9 540.5,255.8 540.5,259.3 534.3,262.4" fill="#D9C6A6"/><polygon points="530.5,243.8 536.8,240.6 546.8,252.6 540.5,255.8" fill="#C4532E"/><polygon points="540.5,255.8 546.8,252.6 546.8,256.1 540.5,259.3" fill="#A3401F"/><polygon points="536.8,240.6 543,237.5 553,249.5 546.8,252.6" fill="#F1E3CB"/><polygon points="546.8,252.6 553,249.5 553,253 546.8,256.1" fill="#D9C6A6"/></g></g></g></g><g class="st-shopwrap"><g transform="matrix(1 .5 -1 .5 290 118)"><rect class="st-shopshadow" x="198" y="140" width="74" height="25.2" fill="#1B2A22" opacity=".28" filter="url(#st-soft)"/></g><g clip-path="url(#st-clip1)"><g class="st-shop"><g transform="matrix(1 .5 0 1 350 288)"><rect x="0" y="-56" width="70" height="56" fill="#CDBC9B"/><rect x="0" y="-56" width="70" height="3" fill="#B7A582"/><rect x="10" y="-44" width="8" height="9" fill="#2B3A31"/><rect x="10" y="-44" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="10" y="-26" width="8" height="9" fill="#2B3A31"/><rect x="28" y="-44" width="8" height="9" fill="#2B3A31"/><rect x="28" y="-44" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="28" y="-26" width="8" height="9" fill="#2B3A31"/><rect x="46" y="-44" width="8" height="9" fill="#2B3A31"/><rect x="46" y="-44" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="46" y="-26" width="8" height="9" fill="#2B3A31"/></g><g transform="matrix(1 -.5 0 1 420 323)">
+      <g fill="#2C4250" stroke="#7D97A3" stroke-width=".5"><rect x="210" y="24" width="14" height="34"/><rect x="227" y="24" width="14" height="34"/><rect x="244" y="24" width="14" height="34"/></g></g><g class="st-awn"><polygon points="493,262.5 499.3,259.4 509.3,271.4 503,274.5" fill="#C4532E"/><polygon points="503,274.5 509.3,271.4 509.3,274.9 503,278" fill="#A3401F"/><polygon points="499.3,259.4 505.5,256.3 515.5,268.3 509.3,271.4" fill="#F1E3CB"/><polygon points="509.3,271.4 515.5,268.3 515.5,271.8 509.3,274.9" fill="#D9C6A6"/><polygon points="505.5,256.3 511.8,253.1 521.8,265.1 515.5,268.3" fill="#C4532E"/><polygon points="515.5,268.3 521.8,265.1 521.8,268.6 515.5,271.8" fill="#A3401F"/><polygon points="511.8,253.1 518,250 528,262 521.8,265.1" fill="#F1E3CB"/><polygon points="521.8,265.1 528,262 528,265.5 521.8,268.6" fill="#D9C6A6"/><polygon points="518,250 524.3,246.9 534.3,258.9 528,262" fill="#C4532E"/><polygon points="528,262 534.3,258.9 534.3,262.4 528,265.5" fill="#A3401F"/><polygon points="524.3,246.9 530.5,243.8 540.5,255.8 534.3,258.9" fill="#F1E3CB"/><polygon points="534.3,258.9 540.5,255.8 540.5,259.3 534.3,262.4" fill="#D9C6A6"/><polygon points="530.5,243.8 536.8,240.6 546.8,252.6 540.5,255.8" fill="#C4532E"/><polygon points="540.5,255.8 546.8,252.6 546.8,256.1 540.5,259.3" fill="#A3401F"/><polygon points="536.8,240.6 543,237.5 553,249.5 546.8,252.6" fill="#F1E3CB"/><polygon points="546.8,252.6 553,249.5 553,253 546.8,256.1" fill="#D9C6A6"/></g></g></g></g><g class="st-shopwrap"><g transform="matrix(1 .5 -1 .5 290 118)"><rect class="st-shopshadow" x="198" y="140" width="74" height="25.2" fill="#1B2A22" opacity=".28"/></g><g clip-path="url(#st-clip1)"><g class="st-shop"><g transform="matrix(1 .5 0 1 350 288)"><rect x="0" y="-56" width="70" height="56" fill="#CDBC9B"/><rect x="0" y="-56" width="70" height="3" fill="#B7A582"/><rect x="10" y="-44" width="8" height="9" fill="#2B3A31"/><rect x="10" y="-44" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="10" y="-26" width="8" height="9" fill="#2B3A31"/><rect x="28" y="-44" width="8" height="9" fill="#2B3A31"/><rect x="28" y="-44" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="28" y="-26" width="8" height="9" fill="#2B3A31"/><rect x="46" y="-44" width="8" height="9" fill="#2B3A31"/><rect x="46" y="-44" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="46" y="-26" width="8" height="9" fill="#2B3A31"/></g><g transform="matrix(1 -.5 0 1 420 323)">
     <rect x="0" y="-56" width="60" height="56" fill="#F1E7D3"/>
     <rect x="0" y="-56" width="60" height="3" fill="#FFF8EA"/>
     <rect x="0" y="-3" width="60" height="3" fill="#C9B898"/>
@@ -704,7 +757,7 @@
     <rect x="46" y="-19" width="9" height="19" fill="#2E5B45"/><rect x="47.5" y="-17" width="6" height="8" fill="url(#st-glass)" opacity=".9"/>
     <rect x="6" y="-50" width="48" height="9" rx="1.5" fill="#9DB59A"/>
     <text x="30" y="-43.2" text-anchor="middle" class="st-shoptxt" fill="#1B2A22">BOOKS</text><rect x="8" y="-36" width="9" height="10" fill="#2B3A31"/><rect x="8" y="-36" width="9" height="4" fill="#F2C46B" opacity=".55"/><rect x="24" y="-36" width="9" height="10" fill="#2B3A31"/><rect x="24" y="-36" width="9" height="4" fill="#F2C46B" opacity=".55"/><rect x="40" y="-36" width="9" height="10" fill="#2B3A31"/><rect x="40" y="-36" width="9" height="4" fill="#F2C46B" opacity=".55"/></g><g transform="matrix(1 .5 -1 .5 290 62)"><rect x="200" y="80" width="70" height="60" fill="#E7DABF"/><rect x="203" y="83" width="64" height="54" fill="#D3C3A2"/>
-      <g fill="#2C4250" stroke="#7D97A3" stroke-width=".5"><rect x="210" y="90" width="14" height="38"/><rect x="227" y="90" width="14" height="38"/><rect x="244" y="90" width="14" height="38"/></g></g><g class="st-awn"><polygon points="423,297.5 429,294.5 439,306.5 433,309.5" fill="#C4532E"/><polygon points="433,309.5 439,306.5 439,310 433,313" fill="#A3401F"/><polygon points="429,294.5 435,291.5 445,303.5 439,306.5" fill="#F1E3CB"/><polygon points="439,306.5 445,303.5 445,307 439,310" fill="#D9C6A6"/><polygon points="435,291.5 441,288.5 451,300.5 445,303.5" fill="#C4532E"/><polygon points="445,303.5 451,300.5 451,304 445,307" fill="#A3401F"/><polygon points="441,288.5 447,285.5 457,297.5 451,300.5" fill="#F1E3CB"/><polygon points="451,300.5 457,297.5 457,301 451,304" fill="#D9C6A6"/><polygon points="447,285.5 453,282.5 463,294.5 457,297.5" fill="#C4532E"/><polygon points="457,297.5 463,294.5 463,298 457,301" fill="#A3401F"/><polygon points="453,282.5 459,279.5 469,291.5 463,294.5" fill="#F1E3CB"/><polygon points="463,294.5 469,291.5 469,295 463,298" fill="#D9C6A6"/><polygon points="459,279.5 465,276.5 475,288.5 469,291.5" fill="#C4532E"/><polygon points="469,291.5 475,288.5 475,292 469,295" fill="#A3401F"/><polygon points="465,276.5 471,273.5 481,285.5 475,288.5" fill="#F1E3CB"/><polygon points="475,288.5 481,285.5 481,289 475,292" fill="#D9C6A6"/><polygon points="471,273.5 477,270.5 487,282.5 481,285.5" fill="#C4532E"/><polygon points="481,285.5 487,282.5 487,286 481,289" fill="#A3401F"/></g></g></g></g><g class="st-shopwrap"><g transform="matrix(1 .5 -1 .5 290 118)"><rect class="st-shopshadow" x="198" y="206" width="74" height="18" fill="#1B2A22" opacity=".28" filter="url(#st-soft)"/></g><g clip-path="url(#st-clip2)"><g class="st-shop"><g transform="matrix(1 .5 0 1 284 321)"><rect x="0" y="-40" width="70" height="40" fill="#CDBC9B"/><rect x="0" y="-40" width="70" height="3" fill="#B7A582"/><rect x="10" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="10" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="28" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="28" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="46" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="46" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/></g><g transform="matrix(1 -.5 0 1 354 356)">
+      <g fill="#2C4250" stroke="#7D97A3" stroke-width=".5"><rect x="210" y="90" width="14" height="38"/><rect x="227" y="90" width="14" height="38"/><rect x="244" y="90" width="14" height="38"/></g></g><g class="st-awn"><polygon points="423,297.5 429,294.5 439,306.5 433,309.5" fill="#C4532E"/><polygon points="433,309.5 439,306.5 439,310 433,313" fill="#A3401F"/><polygon points="429,294.5 435,291.5 445,303.5 439,306.5" fill="#F1E3CB"/><polygon points="439,306.5 445,303.5 445,307 439,310" fill="#D9C6A6"/><polygon points="435,291.5 441,288.5 451,300.5 445,303.5" fill="#C4532E"/><polygon points="445,303.5 451,300.5 451,304 445,307" fill="#A3401F"/><polygon points="441,288.5 447,285.5 457,297.5 451,300.5" fill="#F1E3CB"/><polygon points="451,300.5 457,297.5 457,301 451,304" fill="#D9C6A6"/><polygon points="447,285.5 453,282.5 463,294.5 457,297.5" fill="#C4532E"/><polygon points="457,297.5 463,294.5 463,298 457,301" fill="#A3401F"/><polygon points="453,282.5 459,279.5 469,291.5 463,294.5" fill="#F1E3CB"/><polygon points="463,294.5 469,291.5 469,295 463,298" fill="#D9C6A6"/><polygon points="459,279.5 465,276.5 475,288.5 469,291.5" fill="#C4532E"/><polygon points="469,291.5 475,288.5 475,292 469,295" fill="#A3401F"/><polygon points="465,276.5 471,273.5 481,285.5 475,288.5" fill="#F1E3CB"/><polygon points="475,288.5 481,285.5 481,289 475,292" fill="#D9C6A6"/><polygon points="471,273.5 477,270.5 487,282.5 481,285.5" fill="#C4532E"/><polygon points="481,285.5 487,282.5 487,286 481,289" fill="#A3401F"/></g></g></g></g><g class="st-shopwrap"><g transform="matrix(1 .5 -1 .5 290 118)"><rect class="st-shopshadow" x="198" y="206" width="74" height="18" fill="#1B2A22" opacity=".28"/></g><g clip-path="url(#st-clip2)"><g class="st-shop"><g transform="matrix(1 .5 0 1 284 321)"><rect x="0" y="-40" width="70" height="40" fill="#CDBC9B"/><rect x="0" y="-40" width="70" height="3" fill="#B7A582"/><rect x="10" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="10" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="28" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="28" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/><rect x="46" y="-28" width="8" height="9" fill="#2B3A31"/><rect x="46" y="-28" width="8" height="3" fill="#E6A53C" opacity=".5"/></g><g transform="matrix(1 -.5 0 1 354 356)">
     <rect x="0" y="-40" width="56" height="40" fill="#F1E7D3"/>
     <rect x="0" y="-40" width="56" height="3" fill="#FFF8EA"/>
     <rect x="0" y="-3" width="56" height="3" fill="#C9B898"/>
@@ -1031,25 +1084,22 @@
           </article>
           <article class="faq-card" data-reveal>
             <h3>Why should I trust you with $100?</h3>
-            <p>Check our math first. We plan to spend $70 of it on land, $15 on building parks, $10 on running the fund and $5 on outreach. Our sources are listed on every page, and we say which numbers are our own estimates.</p>
+            <p>Check our math first. We plan to spend $70 of it on land, $15 on building parks, $10 on running the fund and $5 on outreach. Our sources are listed at the bottom of this page, and we say which numbers are our own estimates.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <nav class="pager" aria-label="Previous and next page">
-      <div class="wrap pager-inner"><a class="pager-prev" href="#about-us">&larr; About Us</a><span class="mono pager-n">Page 4 of 5</span><a class="btn btn-clay" href="#get-involved">Next: Get Involved <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    </nav>
     </div>
 
-    <!-- ######## PAGE 5 OF 5: Get Involved ######## -->
+    <!-- ######## 5 of 5: Get Involved ######## -->
     <div class="page" id="get-involved">
     <!-- ============ INVOLVED ============ -->
     <section class="involved" id="involved" aria-labelledby="invTitle">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Page 5 of 5</p>
-          <h1 class="page-title" id="invTitle">Get Involved: <em>ask for the next park.</em></h1>
+          <p class="eyebrow page-no">Page 5 of 5</p>
+          <h2 class="page-title" id="invTitle">Get Involved: <em>ask for the next park.</em></h2>
           <p class="section-lede">Come to one Menifee City Council meeting and ask for park land. It takes one evening and three minutes at the microphone.</p>
         </div>
 
@@ -1154,12 +1204,6 @@
       </div>
     </section>
 
-    <nav class="pager" aria-label="Previous and next page">
-      <div class="wrap pager-inner"><a class="pager-prev" href="#plan-proof">&larr; Plan &amp; Proof</a><span class="mono pager-n">Page 5 of 5</span><a class="btn btn-ghost" href="#home">Back to Home</a></div>
-    </nav>
-    </div>
-
-    <!-- ============ SOURCES ============ -->
     <section class="sources" id="sources" aria-labelledby="srcTitle">
       <div class="wrap">
         <div class="sources-head">
@@ -1186,13 +1230,17 @@
         </ol>
       </div>
     </section>
+
+    </div>
+
+    <!-- ============ SOURCES ============ -->
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer dark">
     <div class="wrap footer-grid">
       <div>
-        <a href="#home" class="brand brand-lg" aria-label="Open Acre, home page">
+        <a href="#home" class="brand brand-lg" aria-label="Open Acre, back to top">
           <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
             <rect x="3" y="3" width="34" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
             <rect x="20" y="20" width="17" height="17" fill="#9DB59A"/>
@@ -1226,12 +1274,13 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
   <script src="script.js"></script>
   <script src="story.js"></script>
   <script src="fx.js"></script>
+  <script src="cine.js"></script>
   <script src="pages.js"></script>
 </body>
 </html>

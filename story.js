@@ -281,7 +281,6 @@
       const mm = gsap.matchMedia();
       mm.add({ desk: "(min-width: 900px)", mob: "(max-width: 899.98px)", reduce: "(prefers-reduced-motion: reduce)" }, ctx => {
         const { desk, reduce } = ctx.conditions;
-        if (reduce) return buildStatic();
         if (!desk) {
           const undo = buildStatic();
           animateCards(undo.figs);
@@ -307,6 +306,6 @@
     }
   }
 
-  // pages.js calls this the first time the Plan & Proof page is shown
-  window.openAcreStory = init;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

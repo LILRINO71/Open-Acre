@@ -1,70 +1,56 @@
-/* Open Acre: shows one of the five pages at a time, using the #name in the address */
+/* Open Acre: the five sections in the top bar. Glides to a section and marks the current one. */
 (() => {
   const pages = [...document.querySelectorAll(".page")];
-  const links = [...document.querySelectorAll(".nav-links a")];
+  const links = [...document.querySelectorAll(".nav-links li:not(.nav-donate-mobile) a")];
   const nav = document.getElementById("nav");
-  const main = document.getElementById("main");
-  const started = new Set();
-  let current = null;
+  const fullScreen = el => el.matches(".page") && el !== pages[0];
 
-  const jump = y => {
-    const l = window.openAcreLenis;
-    if (l) l.scrollTo(y, { immediate: true, force: true });
-    window.scrollTo({ top: y, behavior: "instant" });
+  /* ---------- Current section ---------- */
+  const mark = () => {
+    const line = innerHeight * .4;
+    let now = pages[0];
+    pages.forEach(p => { if (p.getBoundingClientRect().top <= line) now = p; });
+    links.forEach(a => {
+      const on = a.getAttribute("href") === "#" + now.id;
+      if (on === a.classList.contains("active")) return;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
   };
-  const topOf = el => el.getBoundingClientRect().top + scrollY - 70;
+  let waiting = false;
+  const later = () => { if (!waiting) { waiting = true; requestAnimationFrame(() => { waiting = false; mark(); }); } };
+  addEventListener("scroll", later, { passive: true });
+  addEventListener("resize", later);
 
-  // motion for a page starts the first time it is shown
-  const start = page => {
-    if (!started.has(page)) {
-      started.add(page);
-      if (page.querySelector("#story") && window.openAcreStory) window.openAcreStory();
-      if (window.openAcreFx) window.openAcreFx(page);
-    }
-    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-    if (window.openAcreLenis) window.openAcreLenis.resize();   // the new page has a new length
-  };
-
-  const show = (id, byUser) => {
-    const target = document.getElementById(id) || pages[0];
-    // sources and the footer sit under every page, so they keep the current page
-    const page = target.closest(".page") || current || pages[0];
-    const changed = page !== current;
-    if (changed) {
-      current = page;
-      pages.forEach(p => p.classList.toggle("is-current", p === page));
-      links.forEach(a => {
-        const on = a.getAttribute("href") === "#" + page.id;
-        a.classList.toggle("active", on);
-        if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-      });
-      jump(0);
-      start(page);
-      if (byUser) main.focus({ preventScroll: true });
-    }
-    if (target === page) { if (!changed) glide(0); }
-    else if (changed) jump(topOf(target));
-    else glide(topOf(target));
-    nav.classList.remove("hidden");
-  };
-
-  const glide = y => {
-    const l = window.openAcreLenis;
-    if (l) l.scrollTo(y, { duration: 1.2 });
-    else window.scrollTo({ top: y });
+  /* ---------- Go to a section ---------- */
+  const topOf = el => el === pages[0] || el.id === "top" ? 0
+    : el.getBoundingClientRect().top + scrollY - (fullScreen(el) ? nav.offsetHeight - 2 : nav.offsetHeight + 12);
+  const go = (el, instant) => {
+    const l = window.openAcreLenis, y = topOf(el);
+    if (l) { l.resize(); l.scrollTo(y, instant ? { immediate: true, force: true } : { duration: 1.4, force: true }); }
+    else scrollTo({ top: y, behavior: instant ? "instant" : "smooth" });
   };
 
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || a.classList.contains("skip")) return;
+    const el = document.getElementById(a.getAttribute("href").slice(1));
+    if (!el) return;
     e.preventDefault();
-    if (a.hasAttribute("data-top")) { glide(0); return; }
-    const id = a.getAttribute("href").slice(1);
-    if (location.hash === "#" + id) show(id, true);
-    else { fromClick = true; location.hash = id; }
+    go(el);
+    if (location.hash !== "#" + el.id) history.pushState(null, "", "#" + el.id);
+    // keyboard users carry on from the section they jumped to
+    if (!el.matches("a, button, input, [tabindex]")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
   });
-  let fromClick = false;
-  addEventListener("hashchange", () => { show(location.hash.slice(1), fromClick); fromClick = false; });
 
-  show(location.hash.slice(1) || "home", false);
+  /* ---------- Back button, and links straight to a section ---------- */
+  const fromHash = () => { const el = document.getElementById(location.hash.slice(1)); go(el || pages[0], true); };
+  addEventListener("popstate", fromHash);
+  if (location.hash) {
+    // the pinned scenes change the page length, so wait until they are measured
+    const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+    addEventListener("load", () => ready.then(() => setTimeout(fromHash, 60)));
+  }
+  mark();
 })();
