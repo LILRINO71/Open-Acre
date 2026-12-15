@@ -106,6 +106,19 @@
   G.registerPlugin(ST);
   ST.config({ ignoreMobileResize: true, limitCallbacks: true });
 
+  /* Always measure scroll scenes top-to-bottom. A pinned scene adds scroll length, so every scene
+     below it must be measured after it, or it starts too early and overlaps the one above. */
+  const docOrder = (a, b) => {
+    const ca = a.vars.containerAnimation ? 1 : 0, cb = b.vars.containerAnimation ? 1 : 0;
+    if (ca !== cb) return ca - cb;
+    const ea = a.trigger, eb = b.trigger;
+    if (!ea || !eb || ea === eb) return 0;
+    return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+  };
+  const nativeSort = ST.sort.bind(ST);
+  ST.sort = fn => nativeSort(fn || docOrder);
+  ST.addEventListener("refreshInit", () => ST.sort());
+
 
   /* ---------- Hero: Apple-style push back ---------- */
   G.to(".hero-copy", { scale: .9, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });

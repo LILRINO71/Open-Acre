@@ -31,7 +31,7 @@
 /* ---------- Horizontal gallery ---------- */
 .hz { position: relative; background: var(--sand); overflow: hidden; }
 .hz-pin { height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3.5vh, 40px); padding-top: var(--nav-h); }
-.hz-head { width: 100%; }
+.hz-head { align-self: stretch; }
 .hz-title { margin: .3rem 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.1rem, 5.4vw, 4.6rem); line-height: 1; letter-spacing: -.03em; }
 .hz-title em { color: var(--clay); }
 .hz-track { display: flex; gap: clamp(16px, 2.4vw, 32px); padding-inline: max(clamp(20px, 5vw, 48px), calc((100vw - 1240px) / 2 + 48px)); width: max-content; will-change: transform; }
