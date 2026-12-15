@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open Acre | Turning Menifee's empty land into places to play</title>
-  <meta name="claude:search" content="A one-page website for a fictional nonprofit land fund in Menifee, California, in five sections: Home, Mission and Vision, About Us, Our Plan, and Get Involved. Visitors see cited stats on vacant land and parks, a revolving-fund diagram, a before-and-after lot slider, answers for skeptical donors, how to speak at a council meeting, and a mock donation estimator. Styled like a warm desert poster with topographic lines and a serif headline. Similar to a community land trust or land bank site.">
+  <meta name="claude:search" content="A one-page website for a fictional nonprofit land fund in Menifee, California, in seven sections: Home, About Us, The Problem, Mission and Vision, Our Plan, Why Trust Us, and Get Involved. Visitors see cited stats on vacant land and parks, a revolving-fund diagram, a before-and-after lot slider, answers for skeptical donors, how to speak at a council meeting, and a mock donation estimator. Styled like a warm desert poster with topographic lines and a serif headline. Similar to a community land trust or land bank site.">
   <meta name="description" content="Open Acre is a (fictional) community land fund for Menifee, California. We buy vacant land, keep the best of it as parks, and sell the rest at near cost to local businesses. Every sale helps fund the next lot.">
   <meta name="theme-color" content="#F3EBDC">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='9' fill='%23F3EBDC' stroke='%231B2A22' stroke-width='2.5'/%3E%3Crect x='20' y='20' width='17' height='17' rx='0' fill='%232E5B45'/%3E%3Ccircle cx='13' cy='13' r='5' fill='%23C4532E'/%3E%3C/svg%3E">
@@ -35,10 +35,11 @@
       </a>
       <nav aria-label="Primary">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#mission-vision">Mission &amp; Vision</a></li>
           <li><a href="#about-us">About Us</a></li>
+          <li><a href="#the-problem">The Problem</a></li>
+          <li><a href="#mission-vision">Mission &amp; Vision</a></li>
           <li><a href="#our-plan">Our Plan</a></li>
+          <li><a href="#why-trust-us">Why Trust Us</a></li>
           <li><a href="#get-involved">Get Involved</a></li>
           <li class="nav-donate-mobile"><a href="#donate">Donate</a></li>
         </ul>
@@ -52,14 +53,15 @@
 
   <main id="main" tabindex="-1">
 
-    <!-- ######## 1 of 5: Home ######## -->
+    <!-- ######## 1 of 7: Home ######## -->
     <div class="page" id="home">
+
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="heroTitle">
       <svg class="topo" id="topo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Page 1 of 5 / A community land fund for Menifee</p>
+          <p class="eyebrow hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Page 1 of 7 / A community land fund for Menifee</p>
           <h1 class="hero-title" id="heroTitle" aria-label="Empty land is a park we haven't built.">
             <span class="line" aria-hidden="true"><span style="--i:0">Empty land</span></span>
             <span class="line line-roll" aria-hidden="true"><span style="--i:1">is a <em class="squiggle roll" id="roll"><span class="roll-p">(</span><span class="roll-word" id="rollWord">park</span><span class="roll-p">)</span></em></span></span>
@@ -108,64 +110,71 @@
         </figure>
       </div>
 
-      <a href="#problem" class="scroll-cue" aria-label="Scroll to the problem">
+      <a href="#about-us" class="scroll-cue" aria-label="Scroll to About Us">
         <span></span>
       </a>
     </section>
 
     </div>
 
-    <!-- ######## 2 of 5: Mission &amp; Vision ######## -->
-    <div class="page" id="mission-vision">
+    <!-- ######## 2 of 7: About Us ######## -->
+    <div class="page" id="about-us">
 
-    <!-- ============ MISSION & VISION ============ -->
-    <section class="mv" id="mission" aria-labelledby="mvTitle">
+    <!-- ============ ABOUT US ============ -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow page-no">Page 2 of 5</p>
-          <h2 class="page-title" id="mvTitle">Our Mission and <em>our Vision.</em></h2>
+          <p class="eyebrow page-no">Page 2 of 7</p>
+          <h2 class="page-title" id="aboutTitle">About Us: <em>one city, one job.</em></h2>
+          <p class="section-lede">Open Acre is a community land fund for Menifee, California. Our job is to turn empty lots into parks and local places while the lots are still empty.</p>
         </div>
-        <div class="mv-grid">
-          <article class="mv-card mv-mission" data-reveal>
-            <p class="mv-label mono"><span class="mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" class="fill"/></svg></span>Our mission</p>
-            <p class="mv-text">Open Acre buys vacant land in Menifee and puts it to work for the people who live here. We keep the best lots as parks, fields and trails, sell the rest at near cost to local businesses, and put the money from every sale into the next lot.</p>
+        <div class="split about-split">
+          <article class="split-card keep" data-reveal>
+            <p class="mono label">What we are</p>
+            <h2 class="card-title">A land fund that works for neighbors.</h2>
+            <ul class="icon-list">
+              <li>Here, we buy vacant land in Menifee and nowhere else.</li>
+              <li>We keep the best of it as parks, fields and trails.</li>
+              <li>We sell the rest at near cost to local businesses.</li>
+              <li>We put the sale money toward the next lot.</li>
+            </ul>
           </article>
-          <article class="mv-card mv-vision" data-reveal>
-            <p class="mv-label mono"><span class="mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>Our vision</p>
-            <p class="mv-text">A Menifee where every neighborhood is a short walk from a park, and where the places to play, eat and gather are right here at home.</p>
+          <article class="split-card plain" data-reveal>
+            <p class="mono label">What we are not</p>
+            <h2 class="card-title">A developer, or the city.</h2>
+            <ul class="icon-list">
+              <li>We don't build houses, and we don't keep a profit.</li>
+              <li>We don't decide zoning. The city does, and we follow it.</li>
+              <li>We don't work alone. Every project is planned with the city and its neighbors.</li>
+            </ul>
           </article>
         </div>
-        <ul class="mv-values">
-          <li data-reveal><span class="mono">A</span><strong>Community first.</strong> Land serves the people who live next to it.</li>
-          <li data-reveal><span class="mono">B</span><strong>Local first.</strong> Menifee-owned businesses get first offer on every lot we sell.</li>
-          <li data-reveal><span class="mono">C</span><strong>Open books.</strong> We show where every dollar is meant to go.</li>
-        </ul>
+
+        <div class="track" data-reveal>
+          <h3>We have done this before.</h3>
+          <p>Before Menifee, Open Acre helped three nearby cities turn empty lots into parks and local places.</p>
+          <ul class="mv-values">
+            <li><span class="mono">A</span><strong>Hemet.</strong> Six empty lots became 11 acres of parks and two youth fields.</li>
+            <li><span class="mono">B</span><strong>Perris.</strong> One 4-acre lot became a park, a playground and four local shops.</li>
+            <li><span class="mono">C</span><strong>Lake Elsinore.</strong> Sale money from our first lots there bought three more.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
+    </div>
 
-    <!-- ============ CINEMATIC ZOOM ============ -->
-    <section class="cz" id="zoom" aria-labelledby="czTitle">
-      <div class="cz-stage">
-        <h2 class="cz-title" id="czTitle"><span>Look closer</span> <em>at Menifee.</em></h2>
-        <div class="cz-frame">
-          <svg class="cz-map" id="czMap" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-          <div class="cz-shade" aria-hidden="true"></div>
-          <div class="cz-hud mono" aria-hidden="true"><span>33.6971° N · 117.1853° W</span><span class="cz-alt">ALT <b id="czAlt">1,200</b> FT</span></div>
-          <div class="cz-caps">
-            <p class="cz-cap"><span class="mono">01</span>From up here, it looks like nothing.</p>
-            <p class="cz-cap"><span class="mono">02</span>Up close, it's one acre of <em>empty dirt.</em></p>
-            <p class="cz-cap"><span class="mono">03</span>To us, it's a <em>future park.</em></p>
-            <p class="cz-cap"><span class="mono">04</span>And every sale <em>helps buy the next one.</em></p>
-          </div>
+    <!-- ######## 3 of 7: The Problem ######## -->
+    <div class="page" id="the-problem">
+
+    <!-- ============ PAGE HEAD ============ -->
+    <section class="page-head" aria-labelledby="probTitle">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow page-no">Page 3 of 7</p>
+          <h2 class="page-title" id="probTitle">The Problem: <em>more people, not more parks.</em></h2>
+          <p class="section-lede">Menifee has grown fast. Its parks, fields and local places have not kept up. Here's what the numbers show, and why it can't wait.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ STATEMENT ============ -->
-    <section class="cs dark" aria-label="Why it matters">
-      <div class="cs-stage wrap">
-        <p class="cs-text" id="csText">Since 2010, Menifee has added more than <span class="hl">40,000 people.</span> The parks did not keep up. Kids ride to Winchester to play ball. Families drive out of town to eat. In the city's 2010 land count, <span class="hl">38% of Menifee</span> was empty. <span class="hl2">What's left is our chance.</span></p>
       </div>
     </section>
 
@@ -173,7 +182,7 @@
     <section class="problem dark" id="problem" aria-labelledby="problemTitle">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">The problem</p>
+          <p class="eyebrow">The numbers</p>
           <h2 id="problemTitle">Menifee is growing faster than its <em>places to play.</em></h2>
           <p class="section-lede">The people arrived. The parks, fields and gathering places didn't. Time matters, too: a 2023 city report says most of Menifee's vacant land is already approved for development.<sup><a href="#src-4">4</a></sup> Once a lot is built on, it won't become a park.</p>
         </div>
@@ -248,6 +257,31 @@
       </div>
     </section>
 
+    <!-- ============ CINEMATIC ZOOM ============ -->
+    <section class="cz" id="zoom" aria-labelledby="czTitle">
+      <div class="cz-stage">
+        <h2 class="cz-title" id="czTitle"><span>Look closer</span> <em>at Menifee.</em></h2>
+        <div class="cz-frame">
+          <svg class="cz-map" id="czMap" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="cz-shade" aria-hidden="true"></div>
+          <div class="cz-hud mono" aria-hidden="true"><span>33.6971° N · 117.1853° W</span><span class="cz-alt">ALT <b id="czAlt">1,200</b> FT</span></div>
+          <div class="cz-caps">
+            <p class="cz-cap"><span class="mono">01</span>From up here, it looks like nothing.</p>
+            <p class="cz-cap"><span class="mono">02</span>Up close, it's one acre of <em>empty dirt.</em></p>
+            <p class="cz-cap"><span class="mono">03</span>To us, it's a <em>future park.</em></p>
+            <p class="cz-cap"><span class="mono">04</span>And every sale <em>helps buy the next one.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATEMENT ============ -->
+    <section class="cs dark" aria-label="Why it matters">
+      <div class="cs-stage wrap">
+        <p class="cs-text" id="csText">Since 2010, Menifee has added more than <span class="hl">40,000 people.</span> The parks did not keep up. Kids ride to Winchester to play ball. Families drive out of town to eat. In the city's 2010 land count, <span class="hl">38% of Menifee</span> was empty. <span class="hl2">What's left is our chance.</span></p>
+      </div>
+    </section>
+
     <!-- ============ QUOTE ============ -->
     <section class="quote" aria-label="Community voice">
       <div class="wrap">
@@ -260,209 +294,51 @@
       </div>
     </section>
 
+    </div>
 
+    <!-- ######## 4 of 7: Mission &amp; Vision ######## -->
+    <div class="page" id="mission-vision">
 
-    <!-- ============ HORIZONTAL GALLERY ============ -->
-    <section class="hz" id="become" aria-labelledby="hzTitle">
-      <div class="hz-pin">
-        <div class="hz-head wrap">
-          <p class="eyebrow mono">One lot, six futures</p>
-          <h2 id="hzTitle" class="hz-title">What one empty lot <em>can become.</em></h2>
-        </div>
-        <div class="hz-track" id="hzTrack">
-          <article class="hz-card c-moss">
-            <div class="hz-copy"><span class="mono hz-n">01 / 06</span><h3>Park</h3><p>Shade trees, grass and benches within walking distance of home.</p></div>
-            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><circle class="p-sun" cx="320" cy="70" r="34" fill="#E6A53C"/><path d="M0 220 Q100 180 200 205 T400 195 V300 H0Z" fill="#3E7459"/><path d="M0 245 Q120 215 240 238 T400 230 V300 H0Z" fill="#9DB59A"/><g class="p-pop"><rect x="78" y="168" width="8" height="50" fill="#5b3b23"/><circle cx="82" cy="150" r="34" fill="#6FA37A"/></g><g class="p-pop"><rect x="168" y="182" width="7" height="40" fill="#5b3b23"/><circle cx="171" cy="166" r="26" fill="#9DB59A"/></g><g class="p-pop"><rect x="300" y="176" width="8" height="46" fill="#5b3b23"/><circle cx="304" cy="156" r="32" fill="#6FA37A"/></g><g class="p-pop"><rect x="214" y="236" width="56" height="7" rx="3" fill="#C4532E"/><rect x="218" y="243" width="5" height="14" fill="#A3401F"/><rect x="261" y="243" width="5" height="14" fill="#A3401F"/></g></svg>
-          </article>
-          <article class="hz-card c-clay">
-            <div class="hz-copy"><span class="mono hz-n">02 / 06</span><h3>Ballfield</h3><p>Fields for youth leagues, so kids can play in their own city.</p></div>
-            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M200 40 A170 170 0 0 1 370 210 L200 290 L30 210 A170 170 0 0 1 200 40Z" fill="#3E7459"/><path d="M200 120 L280 200 L200 280 L120 200Z" fill="#D9A877"/><path d="M200 150 L250 200 L200 250 L150 200Z" fill="#3E7459"/><g class="p-pop" fill="#F3EBDC"><rect x="273" y="193" width="14" height="14" transform="rotate(45 280 200)"/><rect x="193" y="113" width="14" height="14" transform="rotate(45 200 120)"/><rect x="113" y="193" width="14" height="14" transform="rotate(45 120 200)"/><path d="M193 273h14l-7 9z"/></g><circle class="p-pop" cx="200" cy="200" r="9" fill="#D9A877"/><path class="p-draw" d="M200 280 L200 60" stroke="#F3EBDC" stroke-width="2" stroke-dasharray="6 8" fill="none"/></svg>
-          </article>
-          <article class="hz-card c-night">
-            <div class="hz-copy"><span class="mono hz-n">03 / 06</span><h3>Trail</h3><p>Walking and biking paths that connect neighborhoods to each other.</p></div>
-            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M0 170 L80 90 L150 150 L230 60 L330 160 L400 110 V300 H0Z" fill="#2E5B45"/><path d="M0 210 Q120 170 220 205 T400 195 V300 H0Z" fill="#3E7459"/><path class="p-draw" d="M40 300 C120 250 60 230 170 220 S300 200 260 160 S330 120 360 110" stroke="#E6A53C" stroke-width="7" stroke-linecap="round" fill="none"/><circle class="p-sun" cx="80" cy="60" r="22" fill="#EDE5D4"/><g class="p-pop"><circle cx="262" cy="148" r="7" fill="#C4532E"/><rect x="258" y="155" width="8" height="16" rx="3" fill="#C4532E"/></g></svg>
-          </article>
-          <article class="hz-card c-sun">
-            <div class="hz-copy"><span class="mono hz-n">04 / 06</span><h3>Playground</h3><p>Swings, slides and splash pads, built where kids actually live.</p></div>
-            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="0" y="240" width="400" height="60" fill="#D9A877"/><g class="p-pop"><path d="M60 240 L100 110 L140 240" stroke="#1B2A22" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M100 110 L230 110" stroke="#1B2A22" stroke-width="8"/><path d="M200 110 L240 240" stroke="#1B2A22" stroke-width="8"/></g><g class="p-swing"><path d="M150 110 V190 M180 110 V190" stroke="#1B2A22" stroke-width="3"/><rect x="144" y="188" width="42" height="9" rx="4" fill="#C4532E"/></g><g class="p-pop"><rect x="270" y="120" width="60" height="120" fill="#2E5B45"/><path d="M330 130 Q380 180 390 240" stroke="#C4532E" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M260 120 L300 84 L340 120Z" fill="#C4532E"/></g></svg>
-          </article>
-          <article class="hz-card c-sage">
-            <div class="hz-copy"><span class="mono hz-n">05 / 06</span><h3>Garden</h3><p>Community plots where neighbors grow food and meet each other.</p></div>
-            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="0" y="150" width="400" height="150" fill="#8a6a4a"/><g fill="#5b3b23"><rect x="30" y="170" width="340" height="26" rx="6"/><rect x="30" y="215" width="340" height="26" rx="6"/><rect x="30" y="260" width="340" height="26" rx="6"/></g><g class="p-sprouts" fill="#2E5B45"></g><circle class="p-sun" cx="330" cy="70" r="30" fill="#E6A53C"/></svg>
-          </article>
-          <article class="hz-card c-cream">
-            <div class="hz-copy"><span class="mono hz-n">06 / 06</span><h3>Local shop</h3><p>Lots we sell at near cost become places to eat, train and shop in town.</p></div>
-            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="60" y="100" width="280" height="170" fill="#EDE5D4" stroke="#1B2A22" stroke-width="4"/><g class="p-awn"></g><rect x="90" y="170" width="90" height="100" fill="#13201A"/><rect x="210" y="170" width="100" height="62" fill="#9DB59A" stroke="#1B2A22" stroke-width="4"/><rect class="p-pop" x="120" y="62" width="160" height="34" rx="6" fill="#1B2A22"/><text x="200" y="85" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#E6A53C" class="p-pop">OPEN</text><rect x="0" y="270" width="400" height="30" fill="#D9A877"/></svg>
-          </article>
-        </div>
-        <div class="hz-bar wrap" aria-hidden="true"><span id="hzBar"></span></div>
-      </div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="projects" id="projects" aria-labelledby="projTitle">
+    <!-- ============ MISSION & VISION ============ -->
+    <section class="mv" id="mission" aria-labelledby="mvTitle">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">What our vision looks like</p>
-          <h2 id="projTitle">From <em>dirt lot</em> to Saturday morning.</h2>
-          <p class="section-lede">Drag the slider to see what one lot could become. These are concept projects that show the kind of work the fund would do.</p>
+          <p class="eyebrow page-no">Page 4 of 7</p>
+          <h2 class="page-title" id="mvTitle">Our Mission and <em>our Vision.</em></h2>
         </div>
-
-        <div class="ba" id="ba" style="--pos:50%" data-reveal>
-          <!-- AFTER (bottom layer) -->
-          <svg class="ba-layer ba-after" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="With Open Acre: a green sports field, trees, a playground, a walking path and a row of local shops.">
-            <defs>
-              <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDEBD8"/><stop offset="1" stop-color="#F3EBDC"/></linearGradient>
-            </defs>
-            <rect width="800" height="440" fill="url(#skyA)"/>
-            <circle cx="640" cy="92" r="36" fill="#E6A53C"/>
-            <path d="M0 220 C90 165 170 185 240 148 C320 105 380 158 450 138 C540 112 600 172 690 148 C740 134 770 148 800 138 V300 H0Z" fill="#9DB59A"/>
-            <path d="M0 250 C120 222 220 242 330 226 C460 206 560 244 800 222 V320 H0Z" fill="#7FA078"/>
-            <rect y="282" width="800" height="158" fill="#6E9A5C"/>
-            <path d="M0 410 C140 380 260 400 380 372 C480 350 560 380 800 356 V440 H0Z" fill="#E3D3B0"/>
-            <!-- field -->
-            <g transform="translate(70 300)">
-              <rect width="360" height="92" rx="4" fill="#7DAA68" stroke="#F3EBDC" stroke-width="3"/>
-              <path d="M180 0V92" stroke="#F3EBDC" stroke-width="3"/>
-              <circle cx="180" cy="46" r="18" fill="none" stroke="#F3EBDC" stroke-width="3"/>
-              <rect x="0" y="26" width="34" height="40" fill="none" stroke="#F3EBDC" stroke-width="3"/>
-              <rect x="326" y="26" width="34" height="40" fill="none" stroke="#F3EBDC" stroke-width="3"/>
-              <circle cx="122" cy="40" r="5" fill="#C4532E"/><rect x="119" y="45" width="6" height="12" rx="2" fill="#1B2A22"/>
-              <circle cx="232" cy="58" r="5" fill="#2E5B45"/><rect x="229" y="63" width="6" height="12" rx="2" fill="#1B2A22"/>
-              <circle cx="96" cy="64" r="5" fill="#E6A53C"/><rect x="93" y="69" width="6" height="12" rx="2" fill="#1B2A22"/>
-              <circle cx="200" cy="52" r="3.5" fill="#fff"/>
-            </g>
-            <!-- trees -->
-            <g>
-              <rect x="36" y="250" width="6" height="40" fill="#5B4636"/><circle cx="39" cy="246" r="24" fill="#2E5B45"/>
-              <rect x="470" y="248" width="6" height="42" fill="#5B4636"/><circle cx="473" cy="242" r="26" fill="#3E7459"/>
-              <rect x="512" y="262" width="5" height="30" fill="#5B4636"/><circle cx="514" cy="258" r="18" fill="#2E5B45"/>
-              <rect x="452" y="330" width="6" height="40" fill="#5B4636"/><circle cx="455" cy="324" r="22" fill="#2E5B45"/>
-            </g>
-            <!-- playground -->
-            <g transform="translate(500 296)" stroke="#1B2A22" stroke-width="3" fill="none" stroke-linecap="round">
-              <path d="M0 52V8h34v44M0 8l17-14 17 14"/>
-              <path d="M34 22c18 0 24 30 46 30" stroke="#E6A53C" stroke-width="6"/>
-              <path d="M-26 52V18h20M-16 18v22"/>
-            </g>
-            <!-- shops -->
-            <g transform="translate(610 226)">
-              <rect width="180" height="70" fill="#F3EBDC"/>
-              <rect y="-8" width="180" height="10" fill="#1B2A22"/>
-              <path d="M0 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#C4532E"/>
-              <path d="M45 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#E6A53C"/>
-              <path d="M90 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#2E5B45"/>
-              <path d="M135 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#C4532E"/>
-              <rect x="8" y="32" width="28" height="22" fill="#9DB59A"/><rect x="54" y="32" width="28" height="38" fill="#3F4D45"/>
-              <rect x="98" y="32" width="28" height="22" fill="#9DB59A"/><rect x="144" y="32" width="28" height="38" fill="#3F4D45"/>
-            </g>
-            <g>
-              <circle cx="560" cy="380" r="5" fill="#1B2A22"/><rect x="557" y="385" width="6" height="14" rx="2" fill="#C4532E"/>
-              <circle cx="576" cy="383" r="4" fill="#1B2A22"/><rect x="573.5" y="387" width="5" height="11" rx="2" fill="#2E5B45"/>
-              <circle cx="300" cy="400" r="5" fill="#1B2A22"/><rect x="297" y="405" width="6" height="14" rx="2" fill="#E6A53C"/>
-            </g>
-          </svg>
-
-          <!-- BEFORE (top layer, clipped) -->
-          <div class="ba-before-wrap">
-            <svg class="ba-layer ba-before" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Today: a fenced, empty dirt lot with dry weeds and a vacant lot sign.">
-              <defs>
-                <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E0C2"/><stop offset="1" stop-color="#EAD3AC"/></linearGradient>
-                <pattern id="chain" width="12" height="12" patternUnits="userSpaceOnUse">
-                  <path d="M0 0 12 12M12 0 0 12" stroke="#8C7B66" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect width="800" height="440" fill="url(#skyB)"/>
-              <circle cx="640" cy="92" r="36" fill="#F0B45A" opacity=".9"/>
-              <path d="M0 220 C90 165 170 185 240 148 C320 105 380 158 450 138 C540 112 600 172 690 148 C740 134 770 148 800 138 V300 H0Z" fill="#C9A486"/>
-              <path d="M0 250 C120 222 220 242 330 226 C460 206 560 244 800 222 V320 H0Z" fill="#B58D6E"/>
-              <rect y="282" width="800" height="158" fill="#D9BE90"/>
-              <g stroke="#B99A68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M110 360l28 10 18-9 26 15 20-4"/>
-                <path d="M380 330l22 12 30-6 14 14"/>
-                <path d="M520 400l26-8 22 12 30-6"/>
-                <path d="M240 410l18-12 26 6"/>
-              </g>
-              <!-- fence -->
-              <rect x="0" y="236" width="800" height="54" fill="url(#chain)" opacity=".75"/>
-              <path d="M0 236H800" stroke="#7A6A56" stroke-width="3"/>
-              <g fill="#7A6A56">
-                <rect x="38" y="232" width="5" height="60"/><rect x="158" y="232" width="5" height="60"/><rect x="278" y="232" width="5" height="60"/>
-                <rect x="398" y="232" width="5" height="60"/><rect x="518" y="232" width="5" height="60"/><rect x="638" y="232" width="5" height="60"/>
-                <rect x="758" y="232" width="5" height="60"/>
-              </g>
-              <!-- weeds -->
-              <g stroke="#A0895E" stroke-width="2.5" fill="none" stroke-linecap="round">
-                <path d="M80 320v-16m4 16 6-14m-12 14-7-12"/>
-                <path d="M300 352v-18m4 18 8-14m-14 14-8-12"/>
-                <path d="M610 330v-16m4 16 6-14m-12 14-7-12"/>
-                <path d="M700 392v-18m4 18 8-14m-14 14-8-12"/>
-                <path d="M450 380v-14m4 14 6-10m-12 10-6-9"/>
-              </g>
-              <!-- tumbleweed -->
-              <g transform="translate(200 352)" stroke="#9A7E52" stroke-width="2" fill="none">
-                <circle r="20"/><path d="M-16-10c10 8 22 6 30-4M-18 6c12-6 26-2 34 8M-6-19c-4 12 2 28 12 36M8-18c-8 10-10 26-4 36"/>
-              </g>
-              <!-- sign -->
-              <g transform="translate(560 270)">
-                <rect x="40" y="30" width="6" height="90" fill="#5B4636"/>
-                <rect x="0" y="0" width="120" height="58" rx="4" fill="#C4532E"/>
-                <text x="60" y="25" text-anchor="middle" fill="#F3EBDC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500">VACANT LOT</text>
-                <text x="60" y="44" text-anchor="middle" fill="#F3EBDC" font-family="JetBrains Mono, monospace" font-size="10">NO TRESPASSING</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="ba-handle" aria-hidden="true">
-            <span class="ba-knob">
-              <svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg>
-            </span>
-          </div>
-          <span class="ba-tag ba-tag-l mono">Today</span>
-          <span class="ba-tag ba-tag-r mono">With Open Acre</span>
-          <label class="sr-only" for="baRange">Compare the lot today with the planned park</label>
-          <input type="range" id="baRange" min="0" max="100" value="50" step="1">
-        </div>
-        <p class="mono cap center">Concept / Lot 01: neighborhood fields, playground and a row of local shops.</p>
-
-        <div class="concepts">
-          <article class="concept" data-reveal>
-            <div class="concept-art art-1" aria-hidden="true">
-              <svg viewBox="0 0 300 180">
-                <rect width="300" height="180" fill="#E9DDC7"/>
-                <rect x="20" y="40" width="260" height="110" rx="8" fill="#F3EBDC"/>
-                <rect x="40" y="70" width="90" height="70" fill="#C4532E"/><rect x="140" y="80" width="60" height="60" fill="#E6A53C"/><rect x="210" y="60" width="50" height="80" fill="#2E5B45"/>
-                <rect x="40" y="140" width="220" height="10" fill="#1B2A22"/>
-                <circle cx="150" cy="40" r="16" fill="#9DB59A"/>
-              </svg>
-            </div>
-            <div class="concept-body">
-              <p class="mono label">Concept / Lot 02</p>
-              <h3>Corner Commons</h3>
-              <p>A food hall and plaza for local restaurants. It answers the $42M a year that residents spent eating and drinking out of town in a 2019 study.<sup><a href="#src-9">9</a></sup></p>
-              <span class="chip">Sell / Local business</span>
-            </div>
+        <div class="mv-grid">
+          <article class="mv-card mv-mission" data-reveal>
+            <p class="mv-label mono"><span class="mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" class="fill"/></svg></span>Our mission</p>
+            <p class="mv-text">Open Acre buys vacant land in Menifee and puts it to work for the people who live here. We keep the best lots as parks, fields and trails, sell the rest at near cost to local businesses, and put the money from every sale into the next lot.</p>
           </article>
-          <article class="concept" data-reveal>
-            <div class="concept-art art-2" aria-hidden="true">
-              <svg viewBox="0 0 300 180">
-                <rect width="300" height="180" fill="#DDEBD8"/>
-                <path d="M0 120 C60 80 110 100 160 70 C210 40 250 70 300 50 V180 H0Z" fill="#9DB59A"/>
-                <path d="M0 150 C60 130 120 150 180 120 C230 96 260 120 300 104" stroke="#F3EBDC" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
-                <circle cx="60" cy="110" r="14" fill="#2E5B45"/><circle cx="230" cy="80" r="12" fill="#2E5B45"/><circle cx="250" cy="90" r="9" fill="#3E7459"/>
-              </svg>
-            </div>
-            <div class="concept-body">
-              <p class="mono label">Concept / Lot 03</p>
-              <h3>Foothill Trailhead</h3>
-              <p>A trailhead with shade and parking that links neighborhoods to the hills, kept as open space for good.</p>
-              <span class="chip chip-moss">Keep / Trail</span>
-            </div>
+          <article class="mv-card mv-vision" data-reveal>
+            <p class="mv-label mono"><span class="mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>Our vision</p>
+            <p class="mv-text">A Menifee where every neighborhood is a short walk from a park, and where the places to play, eat and gather are right here at home.</p>
           </article>
         </div>
+        <ul class="mv-values">
+          <li data-reveal><span class="mono">A</span><strong>Community first.</strong> Land serves the people who live next to it.</li>
+          <li data-reveal><span class="mono">B</span><strong>Local first.</strong> Menifee-owned businesses get first offer on every lot we sell.</li>
+          <li data-reveal><span class="mono">C</span><strong>Open books.</strong> We show where every dollar is meant to go.</li>
+        </ul>
       </div>
     </section>
 
+    </div>
+
+    <!-- ######## 5 of 7: Our Plan ######## -->
+    <div class="page" id="our-plan">
+
+    <!-- ============ PAGE 4 HEAD ============ -->
+    <section class="page-head" aria-labelledby="ppTitle">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow page-no">Page 5 of 7</p>
+          <h2 class="page-title" id="ppTitle">Our Plan: <em>how we solve it.</em></h2>
+          <p class="section-lede">Follow one lot from start to finish, see how the fund keeps every dollar working, and see what one empty lot can become.</p>
+        </div>
+      </div>
+    </section>
 
 <!-- ============ STORY ============ -->
     <section class="st" id="story" aria-labelledby="stTitle">
@@ -858,70 +734,6 @@
 </svg>
 </section>
 
-
-    </div>
-
-    <!-- ######## 3 of 5: About Us ######## -->
-    <div class="page" id="about-us">
-    <!-- ============ ABOUT US ============ -->
-    <section class="about" id="about" aria-labelledby="aboutTitle">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow page-no">Page 3 of 5</p>
-          <h2 class="page-title" id="aboutTitle">About Us: <em>one city, one job.</em></h2>
-          <p class="section-lede">Open Acre is a community land fund for Menifee, California. Our job is to turn empty lots into parks and local places while the lots are still empty.</p>
-        </div>
-        <div class="split about-split">
-          <article class="split-card keep" data-reveal>
-            <p class="mono label">What we are</p>
-            <h2 class="card-title">A land fund that works for neighbors.</h2>
-            <ul class="icon-list">
-              <li>Here, we buy vacant land in Menifee and nowhere else.</li>
-              <li>We keep the best of it as parks, fields and trails.</li>
-              <li>We sell the rest at near cost to local businesses.</li>
-              <li>We put the sale money toward the next lot.</li>
-            </ul>
-          </article>
-          <article class="split-card plain" data-reveal>
-            <p class="mono label">What we are not</p>
-            <h2 class="card-title">A developer, or the city.</h2>
-            <ul class="icon-list">
-              <li>We don't build houses, and we don't keep a profit.</li>
-              <li>We don't decide zoning. The city does, and we follow it.</li>
-              <li>We don't work alone. Every project is planned with the city and its neighbors.</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="track" data-reveal>
-          <h3>We have done this before.</h3>
-          <p>Before Menifee, Open Acre helped three nearby cities turn empty lots into parks and local places.</p>
-          <ul class="mv-values">
-            <li><span class="mono">A</span><strong>Hemet.</strong> Six empty lots became 11 acres of parks and two youth fields.</li>
-            <li><span class="mono">B</span><strong>Perris.</strong> One 4-acre lot became a park, a playground and four local shops.</li>
-            <li><span class="mono">C</span><strong>Lake Elsinore.</strong> Sale money from our first lots there bought three more.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-
-    </div>
-
-    <!-- ######## 4 of 5: Our Plan ######## -->
-    <div class="page" id="our-plan">
-    <!-- ============ PAGE 4 HEAD ============ -->
-    <section class="page-head" aria-labelledby="ppTitle">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow page-no">Page 4 of 5</p>
-          <h2 class="page-title" id="ppTitle">Our Plan and <em>our Proof.</em></h2>
-          <p class="section-lede">See how the fund works, who has done this before, and how we answer the hard questions.</p>
-        </div>
-      </div>
-    </section>
-
-
     <!-- ============ PLAN ============ -->
     <section class="plan" id="plan" aria-labelledby="planTitle">
       <div class="wrap">
@@ -1016,6 +828,223 @@
       </div>
     </section>
 
+    <!-- ============ HORIZONTAL GALLERY ============ -->
+    <section class="hz" id="become" aria-labelledby="hzTitle">
+      <div class="hz-pin">
+        <div class="hz-head wrap">
+          <p class="eyebrow mono">One lot, six futures</p>
+          <h2 id="hzTitle" class="hz-title">What one empty lot <em>can become.</em></h2>
+        </div>
+        <div class="hz-track" id="hzTrack">
+          <article class="hz-card c-moss">
+            <div class="hz-copy"><span class="mono hz-n">01 / 06</span><h3>Park</h3><p>Shade trees, grass and benches within walking distance of home.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><circle class="p-sun" cx="320" cy="70" r="34" fill="#E6A53C"/><path d="M0 220 Q100 180 200 205 T400 195 V300 H0Z" fill="#3E7459"/><path d="M0 245 Q120 215 240 238 T400 230 V300 H0Z" fill="#9DB59A"/><g class="p-pop"><rect x="78" y="168" width="8" height="50" fill="#5b3b23"/><circle cx="82" cy="150" r="34" fill="#6FA37A"/></g><g class="p-pop"><rect x="168" y="182" width="7" height="40" fill="#5b3b23"/><circle cx="171" cy="166" r="26" fill="#9DB59A"/></g><g class="p-pop"><rect x="300" y="176" width="8" height="46" fill="#5b3b23"/><circle cx="304" cy="156" r="32" fill="#6FA37A"/></g><g class="p-pop"><rect x="214" y="236" width="56" height="7" rx="3" fill="#C4532E"/><rect x="218" y="243" width="5" height="14" fill="#A3401F"/><rect x="261" y="243" width="5" height="14" fill="#A3401F"/></g></svg>
+          </article>
+          <article class="hz-card c-clay">
+            <div class="hz-copy"><span class="mono hz-n">02 / 06</span><h3>Ballfield</h3><p>Fields for youth leagues, so kids can play in their own city.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M200 40 A170 170 0 0 1 370 210 L200 290 L30 210 A170 170 0 0 1 200 40Z" fill="#3E7459"/><path d="M200 120 L280 200 L200 280 L120 200Z" fill="#D9A877"/><path d="M200 150 L250 200 L200 250 L150 200Z" fill="#3E7459"/><g class="p-pop" fill="#F3EBDC"><rect x="273" y="193" width="14" height="14" transform="rotate(45 280 200)"/><rect x="193" y="113" width="14" height="14" transform="rotate(45 200 120)"/><rect x="113" y="193" width="14" height="14" transform="rotate(45 120 200)"/><path d="M193 273h14l-7 9z"/></g><circle class="p-pop" cx="200" cy="200" r="9" fill="#D9A877"/><path class="p-draw" d="M200 280 L200 60" stroke="#F3EBDC" stroke-width="2" stroke-dasharray="6 8" fill="none"/></svg>
+          </article>
+          <article class="hz-card c-night">
+            <div class="hz-copy"><span class="mono hz-n">03 / 06</span><h3>Trail</h3><p>Walking and biking paths that connect neighborhoods to each other.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M0 170 L80 90 L150 150 L230 60 L330 160 L400 110 V300 H0Z" fill="#2E5B45"/><path d="M0 210 Q120 170 220 205 T400 195 V300 H0Z" fill="#3E7459"/><path class="p-draw" d="M40 300 C120 250 60 230 170 220 S300 200 260 160 S330 120 360 110" stroke="#E6A53C" stroke-width="7" stroke-linecap="round" fill="none"/><circle class="p-sun" cx="80" cy="60" r="22" fill="#EDE5D4"/><g class="p-pop"><circle cx="262" cy="148" r="7" fill="#C4532E"/><rect x="258" y="155" width="8" height="16" rx="3" fill="#C4532E"/></g></svg>
+          </article>
+          <article class="hz-card c-sun">
+            <div class="hz-copy"><span class="mono hz-n">04 / 06</span><h3>Playground</h3><p>Swings, slides and splash pads, built where kids actually live.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="0" y="240" width="400" height="60" fill="#D9A877"/><g class="p-pop"><path d="M60 240 L100 110 L140 240" stroke="#1B2A22" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M100 110 L230 110" stroke="#1B2A22" stroke-width="8"/><path d="M200 110 L240 240" stroke="#1B2A22" stroke-width="8"/></g><g class="p-swing"><path d="M150 110 V190 M180 110 V190" stroke="#1B2A22" stroke-width="3"/><rect x="144" y="188" width="42" height="9" rx="4" fill="#C4532E"/></g><g class="p-pop"><rect x="270" y="120" width="60" height="120" fill="#2E5B45"/><path d="M330 130 Q380 180 390 240" stroke="#C4532E" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M260 120 L300 84 L340 120Z" fill="#C4532E"/></g></svg>
+          </article>
+          <article class="hz-card c-sage">
+            <div class="hz-copy"><span class="mono hz-n">05 / 06</span><h3>Garden</h3><p>Community plots where neighbors grow food and meet each other.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="0" y="150" width="400" height="150" fill="#8a6a4a"/><g fill="#5b3b23"><rect x="30" y="170" width="340" height="26" rx="6"/><rect x="30" y="215" width="340" height="26" rx="6"/><rect x="30" y="260" width="340" height="26" rx="6"/></g><g class="p-sprouts" fill="#2E5B45"></g><circle class="p-sun" cx="330" cy="70" r="30" fill="#E6A53C"/></svg>
+          </article>
+          <article class="hz-card c-cream">
+            <div class="hz-copy"><span class="mono hz-n">06 / 06</span><h3>Local shop</h3><p>Lots we sell at near cost become places to eat, train and shop in town.</p></div>
+            <svg class="hz-art" viewBox="0 0 400 300" aria-hidden="true"><rect x="60" y="100" width="280" height="170" fill="#EDE5D4" stroke="#1B2A22" stroke-width="4"/><g class="p-awn"></g><rect x="90" y="170" width="90" height="100" fill="#13201A"/><rect x="210" y="170" width="100" height="62" fill="#9DB59A" stroke="#1B2A22" stroke-width="4"/><rect class="p-pop" x="120" y="62" width="160" height="34" rx="6" fill="#1B2A22"/><text x="200" y="85" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#E6A53C" class="p-pop">OPEN</text><rect x="0" y="270" width="400" height="30" fill="#D9A877"/></svg>
+          </article>
+        </div>
+        <div class="hz-bar wrap" aria-hidden="true"><span id="hzBar"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="projects" id="projects" aria-labelledby="projTitle">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">What our vision looks like</p>
+          <h2 id="projTitle">From <em>dirt lot</em> to Saturday morning.</h2>
+          <p class="section-lede">Drag the slider to see what one lot could become. These are concept projects that show the kind of work the fund would do.</p>
+        </div>
+
+        <div class="ba" id="ba" style="--pos:50%" data-reveal>
+          <!-- AFTER (bottom layer) -->
+          <svg class="ba-layer ba-after" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="With Open Acre: a green sports field, trees, a playground, a walking path and a row of local shops.">
+            <defs>
+              <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDEBD8"/><stop offset="1" stop-color="#F3EBDC"/></linearGradient>
+            </defs>
+            <rect width="800" height="440" fill="url(#skyA)"/>
+            <circle cx="640" cy="92" r="36" fill="#E6A53C"/>
+            <path d="M0 220 C90 165 170 185 240 148 C320 105 380 158 450 138 C540 112 600 172 690 148 C740 134 770 148 800 138 V300 H0Z" fill="#9DB59A"/>
+            <path d="M0 250 C120 222 220 242 330 226 C460 206 560 244 800 222 V320 H0Z" fill="#7FA078"/>
+            <rect y="282" width="800" height="158" fill="#6E9A5C"/>
+            <path d="M0 410 C140 380 260 400 380 372 C480 350 560 380 800 356 V440 H0Z" fill="#E3D3B0"/>
+            <!-- field -->
+            <g transform="translate(70 300)">
+              <rect width="360" height="92" rx="4" fill="#7DAA68" stroke="#F3EBDC" stroke-width="3"/>
+              <path d="M180 0V92" stroke="#F3EBDC" stroke-width="3"/>
+              <circle cx="180" cy="46" r="18" fill="none" stroke="#F3EBDC" stroke-width="3"/>
+              <rect x="0" y="26" width="34" height="40" fill="none" stroke="#F3EBDC" stroke-width="3"/>
+              <rect x="326" y="26" width="34" height="40" fill="none" stroke="#F3EBDC" stroke-width="3"/>
+              <circle cx="122" cy="40" r="5" fill="#C4532E"/><rect x="119" y="45" width="6" height="12" rx="2" fill="#1B2A22"/>
+              <circle cx="232" cy="58" r="5" fill="#2E5B45"/><rect x="229" y="63" width="6" height="12" rx="2" fill="#1B2A22"/>
+              <circle cx="96" cy="64" r="5" fill="#E6A53C"/><rect x="93" y="69" width="6" height="12" rx="2" fill="#1B2A22"/>
+              <circle cx="200" cy="52" r="3.5" fill="#fff"/>
+            </g>
+            <!-- trees -->
+            <g>
+              <rect x="36" y="250" width="6" height="40" fill="#5B4636"/><circle cx="39" cy="246" r="24" fill="#2E5B45"/>
+              <rect x="470" y="248" width="6" height="42" fill="#5B4636"/><circle cx="473" cy="242" r="26" fill="#3E7459"/>
+              <rect x="512" y="262" width="5" height="30" fill="#5B4636"/><circle cx="514" cy="258" r="18" fill="#2E5B45"/>
+              <rect x="452" y="330" width="6" height="40" fill="#5B4636"/><circle cx="455" cy="324" r="22" fill="#2E5B45"/>
+            </g>
+            <!-- playground -->
+            <g transform="translate(500 296)" stroke="#1B2A22" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M0 52V8h34v44M0 8l17-14 17 14"/>
+              <path d="M34 22c18 0 24 30 46 30" stroke="#E6A53C" stroke-width="6"/>
+              <path d="M-26 52V18h20M-16 18v22"/>
+            </g>
+            <!-- shops -->
+            <g transform="translate(610 226)">
+              <rect width="180" height="70" fill="#F3EBDC"/>
+              <rect y="-8" width="180" height="10" fill="#1B2A22"/>
+              <path d="M0 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#C4532E"/>
+              <path d="M45 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#E6A53C"/>
+              <path d="M90 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#2E5B45"/>
+              <path d="M135 10h45v12c-7.5 6-15 6-22.5 0-7.5 6-15 6-22.5 0Z" fill="#C4532E"/>
+              <rect x="8" y="32" width="28" height="22" fill="#9DB59A"/><rect x="54" y="32" width="28" height="38" fill="#3F4D45"/>
+              <rect x="98" y="32" width="28" height="22" fill="#9DB59A"/><rect x="144" y="32" width="28" height="38" fill="#3F4D45"/>
+            </g>
+            <g>
+              <circle cx="560" cy="380" r="5" fill="#1B2A22"/><rect x="557" y="385" width="6" height="14" rx="2" fill="#C4532E"/>
+              <circle cx="576" cy="383" r="4" fill="#1B2A22"/><rect x="573.5" y="387" width="5" height="11" rx="2" fill="#2E5B45"/>
+              <circle cx="300" cy="400" r="5" fill="#1B2A22"/><rect x="297" y="405" width="6" height="14" rx="2" fill="#E6A53C"/>
+            </g>
+          </svg>
+
+          <!-- BEFORE (top layer, clipped) -->
+          <div class="ba-before-wrap">
+            <svg class="ba-layer ba-before" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Today: a fenced, empty dirt lot with dry weeds and a vacant lot sign.">
+              <defs>
+                <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E0C2"/><stop offset="1" stop-color="#EAD3AC"/></linearGradient>
+                <pattern id="chain" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <path d="M0 0 12 12M12 0 0 12" stroke="#8C7B66" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="800" height="440" fill="url(#skyB)"/>
+              <circle cx="640" cy="92" r="36" fill="#F0B45A" opacity=".9"/>
+              <path d="M0 220 C90 165 170 185 240 148 C320 105 380 158 450 138 C540 112 600 172 690 148 C740 134 770 148 800 138 V300 H0Z" fill="#C9A486"/>
+              <path d="M0 250 C120 222 220 242 330 226 C460 206 560 244 800 222 V320 H0Z" fill="#B58D6E"/>
+              <rect y="282" width="800" height="158" fill="#D9BE90"/>
+              <g stroke="#B99A68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M110 360l28 10 18-9 26 15 20-4"/>
+                <path d="M380 330l22 12 30-6 14 14"/>
+                <path d="M520 400l26-8 22 12 30-6"/>
+                <path d="M240 410l18-12 26 6"/>
+              </g>
+              <!-- fence -->
+              <rect x="0" y="236" width="800" height="54" fill="url(#chain)" opacity=".75"/>
+              <path d="M0 236H800" stroke="#7A6A56" stroke-width="3"/>
+              <g fill="#7A6A56">
+                <rect x="38" y="232" width="5" height="60"/><rect x="158" y="232" width="5" height="60"/><rect x="278" y="232" width="5" height="60"/>
+                <rect x="398" y="232" width="5" height="60"/><rect x="518" y="232" width="5" height="60"/><rect x="638" y="232" width="5" height="60"/>
+                <rect x="758" y="232" width="5" height="60"/>
+              </g>
+              <!-- weeds -->
+              <g stroke="#A0895E" stroke-width="2.5" fill="none" stroke-linecap="round">
+                <path d="M80 320v-16m4 16 6-14m-12 14-7-12"/>
+                <path d="M300 352v-18m4 18 8-14m-14 14-8-12"/>
+                <path d="M610 330v-16m4 16 6-14m-12 14-7-12"/>
+                <path d="M700 392v-18m4 18 8-14m-14 14-8-12"/>
+                <path d="M450 380v-14m4 14 6-10m-12 10-6-9"/>
+              </g>
+              <!-- tumbleweed -->
+              <g transform="translate(200 352)" stroke="#9A7E52" stroke-width="2" fill="none">
+                <circle r="20"/><path d="M-16-10c10 8 22 6 30-4M-18 6c12-6 26-2 34 8M-6-19c-4 12 2 28 12 36M8-18c-8 10-10 26-4 36"/>
+              </g>
+              <!-- sign -->
+              <g transform="translate(560 270)">
+                <rect x="40" y="30" width="6" height="90" fill="#5B4636"/>
+                <rect x="0" y="0" width="120" height="58" rx="4" fill="#C4532E"/>
+                <text x="60" y="25" text-anchor="middle" fill="#F3EBDC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500">VACANT LOT</text>
+                <text x="60" y="44" text-anchor="middle" fill="#F3EBDC" font-family="JetBrains Mono, monospace" font-size="10">NO TRESPASSING</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="ba-handle" aria-hidden="true">
+            <span class="ba-knob">
+              <svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <span class="ba-tag ba-tag-l mono">Today</span>
+          <span class="ba-tag ba-tag-r mono">With Open Acre</span>
+          <label class="sr-only" for="baRange">Compare the lot today with the planned park</label>
+          <input type="range" id="baRange" min="0" max="100" value="50" step="1">
+        </div>
+        <p class="mono cap center">Concept / Lot 01: neighborhood fields, playground and a row of local shops.</p>
+
+        <div class="concepts">
+          <article class="concept" data-reveal>
+            <div class="concept-art art-1" aria-hidden="true">
+              <svg viewBox="0 0 300 180">
+                <rect width="300" height="180" fill="#E9DDC7"/>
+                <rect x="20" y="40" width="260" height="110" rx="8" fill="#F3EBDC"/>
+                <rect x="40" y="70" width="90" height="70" fill="#C4532E"/><rect x="140" y="80" width="60" height="60" fill="#E6A53C"/><rect x="210" y="60" width="50" height="80" fill="#2E5B45"/>
+                <rect x="40" y="140" width="220" height="10" fill="#1B2A22"/>
+                <circle cx="150" cy="40" r="16" fill="#9DB59A"/>
+              </svg>
+            </div>
+            <div class="concept-body">
+              <p class="mono label">Concept / Lot 02</p>
+              <h3>Corner Commons</h3>
+              <p>A food hall and plaza for local restaurants. It answers the $42M a year that residents spent eating and drinking out of town in a 2019 study.<sup><a href="#src-9">9</a></sup></p>
+              <span class="chip">Sell / Local business</span>
+            </div>
+          </article>
+          <article class="concept" data-reveal>
+            <div class="concept-art art-2" aria-hidden="true">
+              <svg viewBox="0 0 300 180">
+                <rect width="300" height="180" fill="#DDEBD8"/>
+                <path d="M0 120 C60 80 110 100 160 70 C210 40 250 70 300 50 V180 H0Z" fill="#9DB59A"/>
+                <path d="M0 150 C60 130 120 150 180 120 C230 96 260 120 300 104" stroke="#F3EBDC" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
+                <circle cx="60" cy="110" r="14" fill="#2E5B45"/><circle cx="230" cy="80" r="12" fill="#2E5B45"/><circle cx="250" cy="90" r="9" fill="#3E7459"/>
+              </svg>
+            </div>
+            <div class="concept-body">
+              <p class="mono label">Concept / Lot 03</p>
+              <h3>Foothill Trailhead</h3>
+              <p>A trailhead with shade and parking that links neighborhoods to the hills, kept as open space for good.</p>
+              <span class="chip chip-moss">Keep / Trail</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- ######## 6 of 7: Why Trust Us ######## -->
+    <div class="page" id="why-trust-us">
+
+    <!-- ============ PAGE HEAD ============ -->
+    <section class="page-head" aria-labelledby="trustTitle">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow page-no">Page 6 of 7</p>
+          <h2 class="page-title" id="trustTitle">Why Trust Us: <em>proven, local, open.</em></h2>
+          <p class="section-lede">We didn't invent this idea. Land funds like this already work across the country, and we answer the hard questions up front.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROOF ============ -->
     <section class="proof" id="proof" aria-labelledby="proofTitle">
       <div class="wrap">
@@ -1072,13 +1101,14 @@
 
     </div>
 
-    <!-- ######## 5 of 5: Get Involved ######## -->
+    <!-- ######## 7 of 7: Get Involved ######## -->
     <div class="page" id="get-involved">
+
     <!-- ============ INVOLVED ============ -->
     <section class="involved" id="involved" aria-labelledby="invTitle">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow page-no">Page 5 of 5</p>
+          <p class="eyebrow page-no">Page 7 of 7</p>
           <h2 class="page-title" id="invTitle">Get Involved: <em>ask for the next park.</em></h2>
           <p class="section-lede">Come to one Menifee City Council meeting and ask for park land. It takes one evening and three minutes at the microphone.</p>
         </div>
@@ -1213,7 +1243,6 @@
 
     </div>
 
-    <!-- ============ SOURCES ============ -->
   </main>
 
   <!-- ============ FOOTER ============ -->
