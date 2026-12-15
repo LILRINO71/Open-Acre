@@ -40,6 +40,10 @@ html { scroll-padding-top: calc(var(--nav-h) + 12px); }
 .why { margin-top: clamp(48px, 6vw, 80px); max-width: 760px; }
 .why p { margin-top: 14px; font-size: 1.1rem; color: var(--ink-2); }
 
+.track { margin-top: clamp(48px, 6vw, 80px); }
+.track > p { margin-top: 10px; max-width: 60ch; font-size: 1.1rem; color: var(--ink-2); }
+.track .mv-values { margin-top: 28px; }
+
 /* Hard questions */
 .faq { padding: var(--section-y) 0; }
 .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
